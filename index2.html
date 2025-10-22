@@ -149,6 +149,7 @@
             border-bottom: 3px solid var(--lime);
             padding-bottom: 15px;
             margin-bottom: 25px;
+            position: relative;
         }
 
         .method-header h2 {
@@ -161,6 +162,28 @@
             font-size: 0.95rem;
             line-height: 1.6;
             opacity: 0.8;
+        }
+
+        .btn-back-home {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
 
         .input-group {
@@ -187,6 +210,13 @@
             outline: none;
             border-color: var(--lime);
             box-shadow: 0 0 0 3px rgba(140,199,62,0.1);
+        }
+
+        .input-group small {
+            color: #666;
+            display: block;
+            margin-top: 5px;
+            line-height: 1.4;
         }
 
         .input-row {
@@ -245,6 +275,21 @@
             box-shadow: 0 5px 20px rgba(91,192,222,0.4);
         }
 
+        .btn-example {
+            padding: 5px 10px;
+            margin-right: 5px;
+            background: var(--turquoise);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .btn-example:hover {
+            background: var(--accent);
+        }
+
         .results {
             margin-top: 30px;
             padding: 20px;
@@ -297,10 +342,14 @@
             display: block;
         }
 
+        .graph-container h4 {
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
         canvas {
             max-width: 100%;
             max-height: 400px;
-
         }
 
         .iterations-table {
@@ -374,6 +423,35 @@
             margin-bottom: 10px;
         }
 
+        .examples-box {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .examples-box h4 {
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .examples-box ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .examples-box li {
+            padding: 3px 0;
+            font-family: monospace;
+        }
+
+        code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -432,25 +510,30 @@
     </style>
 </head>
 <body>
-<header>
-    <div class="logo-container">
-        <!-- Logo izquierdo -->
-        <img src="Logo.png" alt="Logo UCC" class="logo">
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <!-- Logo izquierdo -->
+                <img src="Logo.png" alt="Logo UCC" class="logo">
 
-        <!-- Título al centro -->
-        <div class="title-container">
-            <h1>Calculadora de Métodos Numéricos</h1>
-            <p class="subtitle">Universidad Cooperativa de Colombia</p>
-        </div>
+                <!-- Título al centro -->
+                <div class="title-container">
+                    <h1>Calculadora de Métodos Numéricos</h1>
+                    <p class="subtitle">Universidad Cooperativa de Colombia - Programa de Curso</p>
+                </div>
 
-        <!-- Logo derecho -->
-        <img src="Logo2.png" alt="Logo UCC Secundario" class="logo">
-    </div>
-</header>
-
+                <!-- Logo derecho -->
+                <img src="Logo2.png" alt="Logo UCC Secundario" class="logo">
+            </div>
+        </header>
 
         <div class="main-content">
             <aside class="sidebar">
+                <div class="category">
+                    <div class="category-title">🤖 Asistente IA</div>
+                    <button class="method-btn" onclick="showMethod('aiAssistant')" style="background: linear-gradient(135deg, #667eea, #764ba2); font-weight: bold;">Resolver con IA</button>
+                </div>
+
                 <div class="category">
                     <div class="category-title">📊 Raíces de Ecuaciones</div>
                     <button class="method-btn" onclick="showMethod('bisection')">Método de Bisección</button>
@@ -483,7 +566,7 @@
                 </div>
 
                 <div class="category">
-                    <div class="category-title">📐 Ec. Diferenciales</div>
+                    <div class="category-title">📝 Ec. Diferenciales</div>
                     <button class="method-btn" onclick="showMethod('euler')">Método de Euler</button>
                     <button class="method-btn" onclick="showMethod('rungeKutta')">Runge-Kutta</button>
                 </div>
@@ -523,9 +606,89 @@
                     </div>
                 </div>
 
+                <!-- 🤖 ASISTENTE IA -->
+                <div id="aiAssistant" class="method-content">
+                    <div class="method-header">
+                        <h2>🤖 Asistente IA - Resuelve Problemas Automáticamente</h2>
+                        <p class="method-description">
+                            Escribe o pega tu problema de métodos numéricos y el asistente lo analizará, 
+                            detectará el método apropiado y lo resolverá automáticamente.
+                        </p>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px; border-radius: 10px; color: white; margin-bottom: 20px;">
+                        <h3 style="margin-bottom: 10px;">💡 ¿Cómo funciona?</h3>
+                        <ol style="line-height: 2; margin-left: 20px;">
+                            <li><strong>Escribe tu problema</strong> en lenguaje natural</li>
+                            <li>El asistente <strong>analiza</strong> y detecta el método</li>
+                            <li>Extrae automáticamente los <strong>datos</strong></li>
+                            <li>Resuelve y muestra <strong>resultados + gráficas</strong></li>
+                        </ol>
+                    </div>
+
+                    <!-- ÁREA DE TEXTO DEL PROBLEMA -->
+                    <div class="input-group">
+                        <label for="ai-problem-text" style="font-size: 1.1rem;">
+                            📝 Escribe o pega tu problema aquí:
+                        </label>
+                        <textarea 
+                            id="ai-problem-text" 
+                            rows="8" 
+                            placeholder="Ejemplo:&#10;&#10;Encuentra la raíz de la ecuación x^3 - x - 2 = 0 en el intervalo [1, 2] usando el método de bisección con una tolerancia de 0.001.&#10;&#10;O copia y pega cualquier problema de tu libro..."
+                            style="width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem; font-family: 'Segoe UI', sans-serif; resize: vertical;">
+                        </textarea>
+                    </div>
+
+                    <!-- BOTONES DE ACCIÓN -->
+                    <div style="margin: 20px 0;">
+                        <button class="btn-calculate" onclick="analyzeAIProblem()" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            🔍 Analizar Problema
+                        </button>
+                        <button class="btn-clear" onclick="clearAIProblem()">
+                            🗑️ Limpiar
+                        </button>
+                    </div>
+
+                    <!-- LIBRERÍA DE PROBLEMAS EJEMPLO -->
+                    <div class="examples-box" style="background: #f0f4ff;">
+                        <h4>📚 Librería de Problemas - Carga Ejemplos Rápidos:</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 15px;">
+                            <button class="btn-example" onclick="loadAIProblem('bisection1')">🎯 Bisección: Tanque</button>
+                            <button class="btn-example" onclick="loadAIProblem('newton1')">📐 Newton: Raíz</button>
+                            <button class="btn-example" onclick="loadAIProblem('integration1')">∫ Trapecio: Área</button>
+                            <button class="btn-example" onclick="loadAIProblem('euler1')">📈 Euler: EDO</button>
+                            <button class="btn-example" onclick="loadAIProblem('lagrange1')">🔗 Lagrange: Datos</button>
+                        </div>
+                    </div>
+
+                    <!-- RESULTADOS DEL ANÁLISIS -->
+                    <div id="ai-analysis" class="results" style="background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);">
+                        <h3>🧠 Análisis del Problema</h3>
+                        <div id="ai-analysis-output"></div>
+                        <button id="ai-solve-btn" class="btn-calculate" onclick="solveAIProblem()" style="display: none; margin-top: 15px; background: linear-gradient(135deg, #00c853, #64dd17);">
+                            ⚡ Resolver Automáticamente
+                        </button>
+                    </div>
+
+                    <!-- SOLUCIÓN COMPLETA -->
+                    <div id="ai-solution" class="results">
+                        <h3>✅ Solución Completa</h3>
+                        <div id="ai-solution-output"></div>
+                    </div>
+
+                    <!-- GRÁFICA IA -->
+                    <div id="ai-graph" class="graph-container">
+                        <h4>📊 Visualización del Resultado</h4>
+                        <canvas id="ai-canvas"></canvas>
+                    </div>
+                </div>
+
                 <!-- Método de Bisección -->
                 <div id="bisection" class="method-content">
                     <div class="method-header">
+                        <button class="btn-back-home" onclick="goToWelcome()">
+                            ← Inicio
+                        </button>
                         <h2>Método de Bisección</h2>
                         <p class="method-description">
                             Método elemental para la obtención de raíces de una ecuación. 
@@ -538,7 +701,7 @@
                         <div class="input-group">
                             <label for="bisection-function">Función f(x):</label>
                             <input type="text" id="bisection-function" placeholder="Ej: x^3 - x - 2">
-                              <small>
+                            <small>
                                 Usa * para multiplicación (3*x), ^ para potencias (x^2)
                             </small>
                         </div>
@@ -547,16 +710,26 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="bisection-a">Límite inferior (a):</label>
-                            <input type="number" id="bisection-a" placeholder="Ej: 1">
+                            <input type="number" id="bisection-a" placeholder="Ej: 1" step="any">
                         </div>
                         <div class="input-group">
                             <label for="bisection-b">Límite superior (b):</label>
-                            <input type="number" id="bisection-b" placeholder="Ej: 2">
+                            <input type="number" id="bisection-b" placeholder="Ej: 2" step="any">
                         </div>
                         <div class="input-group">
                             <label for="bisection-tolerance">Tolerancia:</label>
-                            <input type="number" id="bisection-tolerance" placeholder="Ej: 0.0001" value="0.0001">
+                            <input type="number" id="bisection-tolerance" placeholder="Ej: 0.0001" value="0.0001" step="any">
                         </div>
+                    </div>
+
+                    <div class="examples-box">
+                        <h4>📝 Ejemplos:</h4>
+                        <ul>
+                            <li>• Ejemplo 1: <code>x^3 - x - 2</code> en [1, 2]</li>
+                            <li>• Ejemplo 2: <code>x^2 - 4</code> en [0, 3]</li>
+                        </ul>
+                        <button class="btn-example" onclick="loadBisectionExample1()">Cargar Ejemplo 1</button>
+                        <button class="btn-example" onclick="loadBisectionExample2()">Cargar Ejemplo 2</button>
                     </div>
 
                     <button class="btn-calculate" onclick="calculateBisection()">Calcular</button>
@@ -594,25 +767,35 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="falsepos-a">Límite inferior (a):</label>
-                            <input type="number" id="falsepos-a" placeholder="Ej: 0">
+                            <input type="number" id="falsepos-a" placeholder="Ej: 0" step="any">
                         </div>
                         <div class="input-group">
                             <label for="falsepos-b">Límite superior (b):</label>
-                            <input type="number" id="falsepos-b" placeholder="Ej: 3">
+                            <input type="number" id="falsepos-b" placeholder="Ej: 3" step="any">
                         </div>
                         <div class="input-group">
                             <label for="falsepos-tolerance">Tolerancia:</label>
-                            <input type="number" id="falsepos-tolerance" placeholder="Ej: 0.0001" value="0.0001">
+                            <input type="number" id="falsepos-tolerance" placeholder="Ej: 0.0001" value="0.0001" step="any">
                         </div>
+                    </div>
+
+                    <div class="examples-box">
+                        <h4>📝 Ejemplos:</h4>
+                        <ul>
+                            <li>• <code>x^2 - 4</code> en [0, 3]</li>
+                            <li>• <code>cos(x) - x</code> en [0, 1]</li>
+                        </ul>
+                        <button class="btn-example" onclick="loadFalsePosExample1()">Cargar Ejemplo 1</button>
+                        <button class="btn-example" onclick="loadFalsePosExample2()">Cargar Ejemplo 2</button>
                     </div>
 
                     <button class="btn-calculate" onclick="calculateFalsePosition()">Calcular</button>
                     <button class="btn-clear" onclick="clearFalsePosition()">Limpiar</button>
                     <button class="btn-graph" onclick="graphFunction('falsePosition')">Ver Gráfica</button>
 
-                    <div id="falsePosition-graph" class="graph-container">
+                    <div id="falsepos-graph" class="graph-container">
                         <h4>Gráfica de la función</h4>
-                        <canvas id="falsePosition-canvas"></canvas>
+                        <canvas id="falsepos-canvas"></canvas>
                     </div>
 
                     <div id="falsepos-results" class="results">
@@ -645,11 +828,11 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="newton-initial">Valor inicial x₀:</label>
-                            <input type="number" id="newton-initial" placeholder="Ej: 2">
+                            <input type="number" id="newton-initial" placeholder="Ej: 2" step="any">
                         </div>
                         <div class="input-group">
                             <label for="newton-tolerance">Tolerancia:</label>
-                            <input type="number" id="newton-tolerance" placeholder="Ej: 0.0001" value="0.0001">
+                            <input type="number" id="newton-tolerance" placeholder="Ej: 0.0001" value="0.0001" step="any">
                         </div>
                         <div class="input-group">
                             <label for="newton-maxiter">Iteraciones máximas:</label>
@@ -657,13 +840,23 @@
                         </div>
                     </div>
 
+                    <div class="examples-box">
+                        <h4>📝 Ejemplos:</h4>
+                        <ul>
+                            <li>• f(x) = <code>x^3 - 2*x - 5</code>, f'(x) = <code>3*x^2 - 2</code>, x₀ = 2</li>
+                            <li>• f(x) = <code>x^2 - 2</code>, f'(x) = <code>2*x</code>, x₀ = 1.5</li>
+                        </ul>
+                        <button class="btn-example" onclick="loadNewtonExample1()">Cargar Ejemplo 1</button>
+                        <button class="btn-example" onclick="loadNewtonExample2()">Cargar Ejemplo 2</button>
+                    </div>
+
                     <button class="btn-calculate" onclick="calculateNewtonRaphson()">Calcular</button>
                     <button class="btn-clear" onclick="clearNewtonRaphson()">Limpiar</button>
                     <button class="btn-graph" onclick="graphFunction('newtonRaphson')">Ver Gráfica</button>
 
-                    <div id="newtonRaphson-graph" class="graph-container">
+                    <div id="newton-graph" class="graph-container">
                         <h4>Gráfica de la función</h4>
-                        <canvas id="newtonRaphson-canvas"></canvas>
+                        <canvas id="newton-canvas"></canvas>
                     </div>
 
                     <div id="newton-results" class="results">
@@ -692,16 +885,26 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="secant-x0">Valor inicial x₀:</label>
-                            <input type="number" id="secant-x0" placeholder="Ej: 0">
+                            <input type="number" id="secant-x0" placeholder="Ej: 0" step="any">
                         </div>
                         <div class="input-group">
                             <label for="secant-x1">Valor inicial x₁:</label>
-                            <input type="number" id="secant-x1" placeholder="Ej: 1">
+                            <input type="number" id="secant-x1" placeholder="Ej: 1" step="any">
                         </div>
                         <div class="input-group">
                             <label for="secant-tolerance">Tolerancia:</label>
-                            <input type="number" id="secant-tolerance" placeholder="Ej: 0.0001" value="0.0001">
+                            <input type="number" id="secant-tolerance" placeholder="Ej: 0.0001" value="0.0001" step="any">
                         </div>
+                    </div>
+
+                    <div class="examples-box">
+                        <h4>📝 Ejemplos:</h4>
+                        <ul>
+                            <li>• <code>cos(x) - x</code>, x₀ = 0, x₁ = 1</li>
+                            <li>• <code>x^3 - x - 1</code>, x₀ = 1, x₁ = 2</li>
+                        </ul>
+                        <button class="btn-example" onclick="loadSecantExample1()">Cargar Ejemplo 1</button>
+                        <button class="btn-example" onclick="loadSecantExample2()">Cargar Ejemplo 2</button>
                     </div>
 
                     <button class="btn-calculate" onclick="calculateSecant()">Calcular</button>
@@ -744,20 +947,32 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="muller-x0">Punto x₀:</label>
-                            <input type="number" id="muller-x0" placeholder="Ej: 0">
+                            <input type="number" id="muller-x0" placeholder="Ej: 1.5" step="any">
                         </div>
                         <div class="input-group">
                             <label for="muller-x1">Punto x₁:</label>
-                            <input type="number" id="muller-x1" placeholder="Ej: 0.5">
+                            <input type="number" id="muller-x1" placeholder="Ej: 2.0" step="any">
                         </div>
                         <div class="input-group">
                             <label for="muller-x2">Punto x₂:</label>
-                            <input type="number" id="muller-x2" placeholder="Ej: 1">
+                            <input type="number" id="muller-x2" placeholder="Ej: 2.5" step="any">
                         </div>
                         <div class="input-group">
-                            <label for="muller-tolerance">Tolerancia:</label>
-                            <input type="number" id="muller-tolerance" placeholder="Ej: 0.0001" value="0.0001">
+                            <label for="muller-tolerance">Tolerancia (Error):</label>
+                            <input type="number" id="muller-tolerance" placeholder="Ej: 0.05 para 5%" value="0.05" step="any">
                         </div>
+                    </div>
+                    
+                    <div class="examples-box">
+                        <h4>📝 Ejemplos de funciones del ejercicio:</h4>
+                        <ul>
+                            <li>• Ejercicio a: <code>x^3 + x^2 - 3*x - 5</code> (x₀=1.5, x₁=2.0, x₂=2.5)</li>
+                            <li>• Ejercicio b: <code>x^3 - 0.5*x^2 + 4*x - 3</code> (x₀=0.5, x₁=0.8, x₂=1.0)</li>
+                            <li>• Ejercicio c: <code>exp(x) - 3*x^2</code> (x₀=0.8, x₁=0.9, x₂=1.0)</li>
+                        </ul>
+                        <button class="btn-example" onclick="loadExampleA()">Cargar Ejercicio A</button>
+                        <button class="btn-example" onclick="loadExampleB()">Cargar Ejercicio B</button>
+                        <button class="btn-example" onclick="loadExampleC()">Cargar Ejercicio C</button>
                     </div>
 
                     <button class="btn-calculate" onclick="calculateMuller()">Calcular</button>
@@ -787,14 +1002,14 @@
                     
                     <div class="input-group">
                         <label for="lagrange-points">Número de puntos:</label>
-                        <input type="number" id="lagrange-points" min="2" value="3" onchange="updateLagrangeInputs()">
+                        <input type="number" id="lagrange-points" min="2" max="10" value="3" onchange="updateLagrangeInputs()">
                     </div>
                     
                     <div id="lagrange-inputs"></div>
                     
                     <div class="input-group">
                         <label for="lagrange-interpolate">Valor a interpolar:</label>
-                        <input type="number" id="lagrange-interpolate" placeholder="Ej: 2.5">
+                        <input type="number" id="lagrange-interpolate" placeholder="Ej: 2.5" step="any">
                     </div>
 
                     <button class="btn-calculate" onclick="calculateLagrange()">Calcular</button>
@@ -834,7 +1049,7 @@
                         </div>
                         <div class="input-group">
                             <label for="taylor-center">Centro de expansión:</label>
-                            <input type="number" id="taylor-center" placeholder="Ej: 0" value="0">
+                            <input type="number" id="taylor-center" placeholder="Ej: 0" value="0" step="any">
                         </div>
                     </div>
                     
@@ -845,12 +1060,18 @@
                         </div>
                         <div class="input-group">
                             <label for="taylor-evaluate">Evaluar en x:</label>
-                            <input type="number" id="taylor-evaluate" placeholder="Ej: 0.5">
+                            <input type="number" id="taylor-evaluate" placeholder="Ej: 0.5" step="any">
                         </div>
                     </div>
 
                     <button class="btn-calculate" onclick="calculateTaylor()">Calcular</button>
                     <button class="btn-clear" onclick="clearTaylor()">Limpiar</button>
+                    <button class="btn-graph" onclick="graphTaylor()">Ver Gráfica</button>
+
+                    <div id="taylor-graph" class="graph-container">
+                        <h4>Comparación: Función real vs Serie de Taylor</h4>
+                        <canvas id="taylor-canvas"></canvas>
+                    </div>
 
                     <div id="taylor-results" class="results">
                         <h3>Resultados</h3>
@@ -871,7 +1092,7 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="ls-points">Número de puntos:</label>
-                            <input type="number" id="ls-points" min="3" value="5" onchange="updateLSInputs()">
+                            <input type="number" id="ls-points" min="3" max="20" value="5" onchange="updateLSInputs()">
                         </div>
                         <div class="input-group">
                             <label for="ls-type">Tipo de regresión:</label>
@@ -921,11 +1142,11 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="trap-a">Límite inferior:</label>
-                            <input type="number" id="trap-a" placeholder="Ej: 0">
+                            <input type="number" id="trap-a" placeholder="Ej: 0" step="any">
                         </div>
                         <div class="input-group">
                             <label for="trap-b">Límite superior:</label>
-                            <input type="number" id="trap-b" placeholder="Ej: 2">
+                            <input type="number" id="trap-b" placeholder="Ej: 2" step="any">
                         </div>
                         <div class="input-group">
                             <label for="trap-n">Número de intervalos:</label>
@@ -968,11 +1189,11 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="simpson-a">Límite inferior:</label>
-                            <input type="number" id="simpson-a" placeholder="Ej: 0">
+                            <input type="number" id="simpson-a" placeholder="Ej: 0" step="any">
                         </div>
                         <div class="input-group">
                             <label for="simpson-b">Límite superior:</label>
-                            <input type="number" id="simpson-b" placeholder="Ej: 3.14159">
+                            <input type="number" id="simpson-b" placeholder="Ej: 3.14159" step="any">
                         </div>
                         <div class="input-group">
                             <label for="simpson-n">Número de intervalos (par):</label>
@@ -1015,11 +1236,11 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="deriv-point">Punto de evaluación:</label>
-                            <input type="number" id="deriv-point" placeholder="Ej: 2">
+                            <input type="number" id="deriv-point" placeholder="Ej: 2" step="any">
                         </div>
                         <div class="input-group">
                             <label for="deriv-h">Tamaño de paso (h):</label>
-                            <input type="number" id="deriv-h" placeholder="Ej: 0.001" value="0.001">
+                            <input type="number" id="deriv-h" placeholder="Ej: 0.001" value="0.001" step="any">
                         </div>
                         <div class="input-group">
                             <label for="deriv-type">Tipo de diferencia:</label>
@@ -1033,6 +1254,12 @@
 
                     <button class="btn-calculate" onclick="calculateDerivative()">Calcular</button>
                     <button class="btn-clear" onclick="clearDerivative()">Limpiar</button>
+                    <button class="btn-graph" onclick="graphDerivative()">Ver Gráfica</button>
+
+                    <div id="deriv-graph" class="graph-container">
+                        <h4>Función y recta tangente</h4>
+                        <canvas id="deriv-canvas"></canvas>
+                    </div>
 
                     <div id="deriv-results" class="results">
                         <h3>Resultados</h3>
@@ -1060,22 +1287,22 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="euler-x0">x₀ inicial:</label>
-                            <input type="number" id="euler-x0" placeholder="Ej: 0">
+                            <input type="number" id="euler-x0" placeholder="Ej: 0" step="any">
                         </div>
                         <div class="input-group">
                             <label for="euler-y0">y₀ inicial:</label>
-                            <input type="number" id="euler-y0" placeholder="Ej: 1">
+                            <input type="number" id="euler-y0" placeholder="Ej: 1" step="any">
                         </div>
                     </div>
                     
                     <div class="input-row">
                         <div class="input-group">
                             <label for="euler-xf">x final:</label>
-                            <input type="number" id="euler-xf" placeholder="Ej: 2">
+                            <input type="number" id="euler-xf" placeholder="Ej: 2" step="any">
                         </div>
                         <div class="input-group">
                             <label for="euler-h">Tamaño de paso (h):</label>
-                            <input type="number" id="euler-h" placeholder="Ej: 0.1" value="0.1">
+                            <input type="number" id="euler-h" placeholder="Ej: 0.1" value="0.1" step="any">
                         </div>
                     </div>
 
@@ -1114,22 +1341,22 @@
                     <div class="input-row">
                         <div class="input-group">
                             <label for="rk-x0">x₀ inicial:</label>
-                            <input type="number" id="rk-x0" placeholder="Ej: 0">
+                            <input type="number" id="rk-x0" placeholder="Ej: 0" step="any">
                         </div>
                         <div class="input-group">
                             <label for="rk-y0">y₀ inicial:</label>
-                            <input type="number" id="rk-y0" placeholder="Ej: 1">
+                            <input type="number" id="rk-y0" placeholder="Ej: 1" step="any">
                         </div>
                     </div>
                     
                     <div class="input-row">
                         <div class="input-group">
                             <label for="rk-xf">x final:</label>
-                            <input type="number" id="rk-xf" placeholder="Ej: 1">
+                            <input type="number" id="rk-xf" placeholder="Ej: 1" step="any">
                         </div>
                         <div class="input-group">
                             <label for="rk-h">Tamaño de paso (h):</label>
-                            <input type="number" id="rk-h" placeholder="Ej: 0.1" value="0.1">
+                            <input type="number" id="rk-h" placeholder="Ej: 0.1" value="0.1" step="any">
                         </div>
                     </div>
 
@@ -1147,91 +1374,195 @@
                         <div id="rk-output"></div>
                     </div>
                 </div>
+
             </main>
         </div>
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.11.0/math.min.js"></script>
     <script>
-        // Variable global para las gráficas
+        // Variable global para guardar las gráficas
         let charts = {};
+        
+        // Almacenar últimos resultados para cada método
+        let lastResults = {};
 
-        // Parser de expresiones matemáticas (FUNCIÓN ORIGINAL SIN CAMBIOS)
-        function parseFunction(expr) {
-            // Reemplazar notación matemática común
-            expr = expr.replace(/\^/g, '**');
-            expr = expr.replace(/sin/g, 'Math.sin');
-            expr = expr.replace(/cos/g, 'Math.cos');
-            expr = expr.replace(/tan/g, 'Math.tan');
-            expr = expr.replace(/ln/g, 'Math.log');
-            expr = expr.replace(/log/g, 'Math.log10');
-            expr = expr.replace(/exp/g, 'Math.exp');
-            expr = expr.replace(/sqrt/g, 'Math.sqrt');
-            expr = expr.replace(/abs/g, 'Math.abs');
-            expr = expr.replace(/pi/g, 'Math.PI');
-            expr = expr.replace(/e/g, 'Math.E');
-            
-            return new Function('x', 'y', `return ${expr}`);
+        // Parser de expresiones matemáticas MEJORADO V2
+        function parseFunction(expr, vars = ['x', 'y']) {
+            try {
+                // Guardar expresión original
+                const originalExpr = expr;
+                
+                // Limpiar espacios
+                expr = expr.replace(/\s/g, '');
+                
+                // CRÍTICO: Reemplazar π ANTES que cualquier otra cosa
+                expr = expr.replace(/π/g, 'Math.PI');
+                expr = expr.replace(/pi/gi, 'Math.PI');
+                
+                // Reemplazar constantes
+                expr = expr.replace(/e(?![a-zA-Z])/g, 'Math.E');
+                
+                // Detectar todas las variables usadas (x, y, h, t, etc.)
+                const detectedVars = new Set();
+                const varPattern = /\b([a-zA-Z])\b/g;
+                let match;
+                while ((match = varPattern.exec(originalExpr)) !== null) {
+                    const char = match[1];
+                    // Si no es parte de una función matemática
+                    if (!['sin', 'cos', 'tan', 'exp', 'ln', 'log', 'sqrt', 'abs', 'e'].includes(char.toLowerCase())) {
+                        detectedVars.add(char);
+                    }
+                }
+                
+                // Agregar multiplicación implícita ANTES de cada variable
+                Array.from(detectedVars).forEach(v => {
+                    // Número seguido de variable: 2x -> 2*x
+                    expr = expr.replace(new RegExp(`(\\d)([${v}])`, 'g'), '$1*$2');
+                    // Paréntesis cerrado seguido de variable: )x -> )*x
+                    expr = expr.replace(new RegExp(`\\)([${v}])`, 'g'), ')*$1');
+                    // Variable seguida de paréntesis: x( -> x*(
+                    expr = expr.replace(new RegExp(`([${v}])\\(`, 'g'), '$1*(');
+                    // Math.PI seguido de variable: Math.PIx -> Math.PI*x
+                    expr = expr.replace(new RegExp(`(Math\\.PI)([${v}])`, 'g'), '$1*$2');
+                });
+                
+                // Agregar multiplicación implícita con Math.PI
+                expr = expr.replace(/(Math\.PI)(\d)/g, '$1*$2');
+                expr = expr.replace(/(\d)(Math\.PI)/g, '$1*$2');
+                expr = expr.replace(/\)(Math\.PI)/g, ')*$1');
+                expr = expr.replace(/(Math\.PI)\(/g, '$1*(');
+                
+                // Reemplazar potencias
+                expr = expr.replace(/\^/g, '**');
+                
+                // Funciones matemáticas - DESPUÉS de procesar variables
+                expr = expr.replace(/sin/g, 'Math.sin');
+                expr = expr.replace(/cos/g, 'Math.cos');
+                expr = expr.replace(/tan/g, 'Math.tan');
+                expr = expr.replace(/exp/g, 'Math.exp');
+                
+                // ln y log - cuidado con el orden
+                expr = expr.replace(/\bln\b/g, 'Math.log');
+                expr = expr.replace(/\blog\b/g, 'Math.log10');
+                
+                expr = expr.replace(/sqrt/g, 'Math.sqrt');
+                expr = expr.replace(/abs/g, 'Math.abs');
+                
+                // Validar paréntesis
+                let openParens = (expr.match(/\(/g) || []).length;
+                let closeParens = (expr.match(/\)/g) || []).length;
+                if (openParens !== closeParens) {
+                    throw new Error('Paréntesis no balanceados');
+                }
+                
+                // Construir lista de parámetros basada en variables detectadas
+                const params = Array.from(detectedVars).sort().join(', ') || 'x';
+                
+                // Crear función
+                const funcCode = `
+                    try {
+                        return ${expr};
+                    } catch(e) {
+                        throw new Error('Error evaluando la función: ' + e.message);
+                    }
+                `;
+                
+                return new Function(params, funcCode);
+                
+            } catch (error) {
+                throw new Error('Función inválida: ' + error.message);
+            }
         }
 
-        // Función para graficar
+        // Función para mostrar métodos
+        function showMethod(methodId) {
+            // Ocultar todos los métodos
+            const methods = document.querySelectorAll('.method-content');
+            methods.forEach(m => m.classList.remove('active'));
+            
+            // Remover clase activa de todos los botones
+            const buttons = document.querySelectorAll('.method-btn');
+            buttons.forEach(b => b.classList.remove('active'));
+            
+            // Mostrar el método seleccionado
+            document.getElementById(methodId).classList.add('active');
+            
+            // Marcar el botón como activo
+            event.target.classList.add('active');
+        }
+
+        // FUNCIÓN UNIVERSAL DE GRAFICACIÓN
         function graphFunction(methodId) {
+            let funcStr, xMin, xMax, points = [];
+            let func, rootX = null;
+            
             try {
-                let funcStr, func, xMin, xMax, points = [];
-                const canvasId = `${methodId}-canvas`;
-                
-                // Obtener función y límites según el método
                 switch(methodId) {
                     case 'bisection':
                         funcStr = document.getElementById('bisection-function').value;
-                        const aB = parseFloat(document.getElementById('bisection-a').value) || -5;
-                        const bB = parseFloat(document.getElementById('bisection-b').value) || 5;
-                        xMin = Math.min(aB, bB) - 1;
-                        xMax = Math.max(aB, bB) + 1;
+                        const bisA = parseFloat(document.getElementById('bisection-a').value) || -5;
+                        const bisB = parseFloat(document.getElementById('bisection-b').value) || 5;
+                        xMin = Math.min(bisA, bisB) - 2;
+                        xMax = Math.max(bisA, bisB) + 2;
+                        // Obtener raíz si existe
+                        if (lastResults['bisection']) rootX = lastResults['bisection'].root;
                         break;
                     
                     case 'falsePosition':
                         funcStr = document.getElementById('falsepos-function').value;
-                        const aF = parseFloat(document.getElementById('falsepos-a').value) || -5;
-                        const bF = parseFloat(document.getElementById('falsepos-b').value) || 5;
-                        xMin = Math.min(aF, bF) - 1;
-                        xMax = Math.max(aF, bF) + 1;
+                        const fpA = parseFloat(document.getElementById('falsepos-a').value) || -5;
+                        const fpB = parseFloat(document.getElementById('falsepos-b').value) || 5;
+                        xMin = Math.min(fpA, fpB) - 2;
+                        xMax = Math.max(fpA, fpB) + 2;
+                        if (lastResults['falsePosition']) rootX = lastResults['falsePosition'].root;
                         break;
                     
                     case 'newtonRaphson':
                         funcStr = document.getElementById('newton-function').value;
-                        const x0N = parseFloat(document.getElementById('newton-initial').value) || 0;
-                        xMin = x0N - 5;
-                        xMax = x0N + 5;
+                        const nInit = parseFloat(document.getElementById('newton-initial').value) || 0;
+                        xMin = nInit - 5;
+                        xMax = nInit + 5;
+                        if (lastResults['newtonRaphson']) rootX = lastResults['newtonRaphson'].root;
                         break;
                     
                     case 'secant':
                         funcStr = document.getElementById('secant-function').value;
-                        const x0S = parseFloat(document.getElementById('secant-x0').value) || 0;
-                        const x1S = parseFloat(document.getElementById('secant-x1').value) || 1;
-                        xMin = Math.min(x0S, x1S) - 2;
-                        xMax = Math.max(x0S, x1S) + 2;
+                        const sx0 = parseFloat(document.getElementById('secant-x0').value) || 0;
+                        const sx1 = parseFloat(document.getElementById('secant-x1').value) || 1;
+                        xMin = Math.min(sx0, sx1) - 3;
+                        xMax = Math.max(sx0, sx1) + 3;
+                        if (lastResults['secant']) rootX = lastResults['secant'].root;
                         break;
                     
                     case 'muller':
                         funcStr = document.getElementById('muller-function').value;
-                        const x0M = parseFloat(document.getElementById('muller-x0').value) || 0;
-                        const x1M = parseFloat(document.getElementById('muller-x1').value) || 1;
-                        const x2M = parseFloat(document.getElementById('muller-x2').value) || 2;
-                        xMin = Math.min(x0M, x1M, x2M) - 2;
-                        xMax = Math.max(x0M, x1M, x2M) + 2;
+                        const x0 = parseFloat(document.getElementById('muller-x0').value) || 0;
+                        const x1 = parseFloat(document.getElementById('muller-x1').value) || 1;
+                        const x2 = parseFloat(document.getElementById('muller-x2').value) || 2;
+                        xMin = Math.min(x0, x1, x2) - 2;
+                        xMax = Math.max(x0, x1, x2) + 2;
+                        if (lastResults['muller']) rootX = lastResults['muller'].root;
                         break;
                     
                     case 'trapezoidal':
+                        funcStr = document.getElementById('trap-function').value;
+                        const trapA = parseFloat(document.getElementById('trap-a').value) || 0;
+                        const trapB = parseFloat(document.getElementById('trap-b').value) || 2;
+                        xMin = Math.min(trapA, trapB) - 1;
+                        xMax = Math.max(trapA, trapB) + 1;
+                        break;
+                    
                     case 'simpson':
-                        const prefix = methodId === 'trapezoidal' ? 'trap' : 'simpson';
-                        funcStr = document.getElementById(`${prefix}-function`).value;
-                        const aI = parseFloat(document.getElementById(`${prefix}-a`).value) || 0;
-                        const bI = parseFloat(document.getElementById(`${prefix}-b`).value) || 2;
-                        xMin = aI - 0.5;
-                        xMax = bI + 0.5;
+                        funcStr = document.getElementById('simpson-function').value;
+                        const simpA = parseFloat(document.getElementById('simpson-a').value) || 0;
+                        const simpB = parseFloat(document.getElementById('simpson-b').value) || 2;
+                        xMin = Math.min(simpA, simpB) - 1;
+                        xMax = Math.max(simpA, simpB) + 1;
                         break;
                     
                     default:
+                        alert('Gráfica no disponible para este método');
                         return;
                 }
                 
@@ -1242,7 +1573,7 @@
                 
                 func = parseFunction(funcStr);
                 
-                // Generar puntos
+                // Generar puntos para la gráfica
                 const step = (xMax - xMin) / 200;
                 for (let x = xMin; x <= xMax; x += step) {
                     try {
@@ -1250,41 +1581,58 @@
                         if (isFinite(y) && Math.abs(y) < 1000) {
                             points.push({x: x, y: y});
                         }
-                    } catch(e) {}
+                    } catch(e) {
+                        // Ignorar puntos problemáticos
+                    }
                 }
                 
-                // Mostrar contenedor de gráfica
-                document.getElementById(`${methodId}-graph`).classList.add('show');
+                // Mostrar el contenedor de la gráfica
+                const graphContainer = document.getElementById(`${methodId}-graph`);
+                graphContainer.classList.add('show');
                 
                 // Destruir gráfica anterior si existe
                 if (charts[methodId]) {
                     charts[methodId].destroy();
                 }
                 
+                // Crear datasets
+                const datasets = [{
+                    label: 'f(x) = ' + funcStr,
+                    data: points,
+                    borderColor: 'rgb(140, 199, 62)',
+                    backgroundColor: 'rgba(140, 199, 62, 0.1)',
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.1,
+                    pointRadius: 0
+                }, {
+                    label: 'Eje X',
+                    data: [{x: xMin, y: 0}, {x: xMax, y: 0}],
+                    borderColor: 'rgba(255, 99, 132, 0.5)',
+                    borderWidth: 1,
+                    borderDash: [5, 5],
+                    fill: false,
+                    pointRadius: 0
+                }];
+                
+                // Agregar raíz si existe
+                if (rootX !== null && !isNaN(rootX)) {
+                    datasets.push({
+                        label: 'Raíz encontrada',
+                        data: [{x: rootX, y: 0}],
+                        backgroundColor: 'red',
+                        borderColor: 'red',
+                        pointRadius: 8,
+                        pointHoverRadius: 10,
+                        showLine: false
+                    });
+                }
+                
                 // Crear nueva gráfica
-                const ctx = document.getElementById(canvasId).getContext('2d');
+                const ctx = document.getElementById(`${methodId}-canvas`).getContext('2d');
                 charts[methodId] = new Chart(ctx, {
                     type: 'line',
-                    data: {
-                        datasets: [{
-                            label: 'f(x)',
-                            data: points,
-                            borderColor: 'rgb(140, 199, 62)',
-                            backgroundColor: 'rgba(140, 199, 62, 0.1)',
-                            borderWidth: 2,
-                            fill: false,
-                            tension: 0.1,
-                            pointRadius: 0
-                        }, {
-                            label: 'Eje X',
-                            data: [{x: xMin, y: 0}, {x: xMax, y: 0}],
-                            borderColor: 'rgba(0, 0, 0, 0.3)',
-                            borderWidth: 1,
-                            borderDash: [5, 5],
-                            fill: false,
-                            pointRadius: 0
-                        }]
-                    },
+                    data: { datasets: datasets },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
@@ -1292,17 +1640,27 @@
                             x: {
                                 type: 'linear',
                                 position: 'bottom',
-                                title: { display: true, text: 'x' }
+                                title: { display: true, text: 'x' },
+                                grid: { display: true, color: 'rgba(0, 0, 0, 0.1)' }
                             },
                             y: {
                                 type: 'linear',
                                 position: 'left',
-                                title: { display: true, text: 'f(x)' }
+                                title: { display: true, text: 'f(x)' },
+                                grid: { display: true, color: 'rgba(0, 0, 0, 0.1)' }
                             }
                         },
                         plugins: {
-                            legend: { display: true },
-                            tooltip: { mode: 'nearest', intersect: false }
+                            legend: { display: true, position: 'top' },
+                            tooltip: {
+                                mode: 'nearest',
+                                intersect: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return `x: ${context.parsed.x.toFixed(3)}, y: ${context.parsed.y.toFixed(3)}`;
+                                    }
+                                }
+                            }
                         }
                     }
                 });
@@ -1312,26 +1670,87 @@
             }
         }
 
-        // Función para mostrar métodos
-        function showMethod(methodId) {
-            const methods = document.querySelectorAll('.method-content');
-            methods.forEach(m => m.classList.remove('active'));
-            
-            const buttons = document.querySelectorAll('.method-btn');
-            buttons.forEach(b => b.classList.remove('active'));
-            
-            document.getElementById(methodId).classList.add('active');
-            event.target.classList.add('active');
-            
-            if (methodId === 'lagrange') {
-                updateLagrangeInputs();
-            } else if (methodId === 'leastSquares') {
-                updateLSInputs();
-            }
+        // ==================== EJEMPLOS PRECARGADOS ====================
+        
+        // Bisección
+        function loadBisectionExample1() {
+            document.getElementById('bisection-function').value = 'x^3 - x - 2';
+            document.getElementById('bisection-a').value = '1';
+            document.getElementById('bisection-b').value = '2';
+        }
+        
+        function loadBisectionExample2() {
+            document.getElementById('bisection-function').value = 'x^2 - 4';
+            document.getElementById('bisection-a').value = '0';
+            document.getElementById('bisection-b').value = '3';
+        }
+        
+        // Punto Falso
+        function loadFalsePosExample1() {
+            document.getElementById('falsepos-function').value = 'x^2 - 4';
+            document.getElementById('falsepos-a').value = '0';
+            document.getElementById('falsepos-b').value = '3';
+        }
+        
+        function loadFalsePosExample2() {
+            document.getElementById('falsepos-function').value = 'cos(x) - x';
+            document.getElementById('falsepos-a').value = '0';
+            document.getElementById('falsepos-b').value = '1';
+        }
+        
+        // Newton-Raphson
+        function loadNewtonExample1() {
+            document.getElementById('newton-function').value = 'x^3 - 2*x - 5';
+            document.getElementById('newton-derivative').value = '3*x^2 - 2';
+            document.getElementById('newton-initial').value = '2';
+        }
+        
+        function loadNewtonExample2() {
+            document.getElementById('newton-function').value = 'x^2 - 2';
+            document.getElementById('newton-derivative').value = '2*x';
+            document.getElementById('newton-initial').value = '1.5';
+        }
+        
+        // Secante
+        function loadSecantExample1() {
+            document.getElementById('secant-function').value = 'cos(x) - x';
+            document.getElementById('secant-x0').value = '0';
+            document.getElementById('secant-x1').value = '1';
+        }
+        
+        function loadSecantExample2() {
+            document.getElementById('secant-function').value = 'x^3 - x - 1';
+            document.getElementById('secant-x0').value = '1';
+            document.getElementById('secant-x1').value = '2';
+        }
+        
+        // Müller
+        function loadExampleA() {
+            document.getElementById('muller-function').value = 'x^3 + x^2 - 3*x - 5';
+            document.getElementById('muller-x0').value = '1.5';
+            document.getElementById('muller-x1').value = '2.0';
+            document.getElementById('muller-x2').value = '2.5';
+            document.getElementById('muller-tolerance').value = '0.05';
         }
 
-        // TODOS LOS MÉTODOS DE CÁLCULO (CÓDIGO ORIGINAL SIN CAMBIOS)
-        
+        function loadExampleB() {
+            document.getElementById('muller-function').value = 'x^3 - 0.5*x^2 + 4*x - 3';
+            document.getElementById('muller-x0').value = '0.5';
+            document.getElementById('muller-x1').value = '0.8';
+            document.getElementById('muller-x2').value = '1.0';
+            document.getElementById('muller-tolerance').value = '0.05';
+        }
+
+        function loadExampleC() {
+            document.getElementById('muller-function').value = 'exp(x) - 3*x^2';
+            document.getElementById('muller-x0').value = '0.8';
+            document.getElementById('muller-x1').value = '0.9';
+            document.getElementById('muller-x2').value = '1.0';
+            document.getElementById('muller-tolerance').value = '0.05';
+        }
+
+        // ==================== MÉTODOS DE CÁLCULO ====================
+
         // Método de Bisección
         function calculateBisection() {
             try {
@@ -1342,15 +1761,13 @@
                 
                 let iterations = [];
                 let iter = 0;
-                let c, prevC = 0;
+                let c;
                 
                 while ((b - a) / 2 > tolerance && iter < 100) {
                     c = (a + b) / 2;
                     const fa = func(a);
                     const fc = func(c);
                     const fb = func(b);
-                    
-                    const errorRel = iter > 0 ? Math.abs((c - prevC) / c) * 100 : 100;
                     
                     iterations.push({
                         iter: iter + 1,
@@ -1360,8 +1777,7 @@
                         fa: fa,
                         fb: fb,
                         fc: fc,
-                        error: (b - a) / 2,
-                        errorRel: errorRel
+                        error: (b - a) / 2
                     });
                     
                     if (fc === 0) {
@@ -1372,9 +1788,11 @@
                         a = c;
                     }
                     
-                    prevC = c;
                     iter++;
                 }
+                
+                // Guardar resultado
+                lastResults['bisection'] = { root: c };
                 
                 // Mostrar resultados
                 const output = document.getElementById('bisection-output');
@@ -1392,12 +1810,12 @@
                         <span class="result-value">${iter}</span>
                     </div>
                     <div class="result-item">
-                        <span class="result-label">Error absoluto:</span>
+                        <span class="result-label">Error:</span>
                         <span class="result-value">${((b - a) / 2).toFixed(10)}</span>
                     </div>
                 `;
                 
-                // Tabla de iteraciones
+                // Mostrar tabla de iteraciones
                 if (iterations.length > 0) {
                     let tableHTML = `
                         <div class="iterations-table">
@@ -1409,9 +1827,10 @@
                                         <th>a</th>
                                         <th>b</th>
                                         <th>c</th>
+                                        <th>f(a)</th>
                                         <th>f(c)</th>
-                                        <th>Error Abs</th>
-                                        <th>Error Rel (%)</th>
+                                        <th>f(b)</th>
+                                        <th>Error</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -1424,9 +1843,10 @@
                                 <td>${it.a.toFixed(6)}</td>
                                 <td>${it.b.toFixed(6)}</td>
                                 <td>${it.c.toFixed(6)}</td>
-                                <td>${it.fc.toFixed(8)}</td>
+                                <td>${it.fa.toFixed(6)}</td>
+                                <td>${it.fc.toFixed(6)}</td>
+                                <td>${it.fb.toFixed(6)}</td>
                                 <td>${it.error.toFixed(8)}</td>
-                                <td>${it.errorRel.toFixed(2)}%</td>
                             </tr>
                         `;
                     });
@@ -1436,6 +1856,9 @@
                 }
                 
                 document.getElementById('bisection-results').classList.add('show');
+                
+                // Auto-graficar
+                setTimeout(() => graphFunction('bisection'), 100);
                 
             } catch (error) {
                 alert('Error: Verifica que la función esté escrita correctamente.\n' + error.message);
@@ -1449,6 +1872,7 @@
             document.getElementById('bisection-tolerance').value = '0.0001';
             document.getElementById('bisection-results').classList.remove('show');
             document.getElementById('bisection-graph').classList.remove('show');
+            delete lastResults['bisection'];
         }
 
         // Método de Punto Falso
@@ -1480,7 +1904,7 @@
                         fa: fa,
                         fb: fb,
                         fc: fc,
-                        error: Math.abs(c - prevC),
+                        errorAbs: Math.abs(c - prevC),
                         errorRel: errorRel
                     });
                     
@@ -1496,6 +1920,9 @@
                     iter++;
                     
                 } while (Math.abs(func(c)) > tolerance && iter < 100);
+                
+                // Guardar resultado
+                lastResults['falsePosition'] = { root: c };
                 
                 // Mostrar resultados
                 const output = document.getElementById('falsepos-output');
@@ -1526,7 +1953,9 @@
                                         <th>a</th>
                                         <th>b</th>
                                         <th>c</th>
+                                        <th>f(a)</th>
                                         <th>f(c)</th>
+                                        <th>f(b)</th>
                                         <th>Error Abs</th>
                                         <th>Error Rel (%)</th>
                                     </tr>
@@ -1540,10 +1969,12 @@
                                 <td>${it.iter}</td>
                                 <td>${it.a.toFixed(6)}</td>
                                 <td>${it.b.toFixed(6)}</td>
-                                <td>${it.c.toFixed(6)}</td>
-                                <td>${it.fc.toFixed(8)}</td>
-                                <td>${it.error.toFixed(8)}</td>
-                                <td>${it.errorRel.toFixed(2)}%</td>
+                                <td>${it.c.toFixed(8)}</td>
+                                <td>${it.fa.toFixed(6)}</td>
+                                <td>${it.fc.toFixed(10)}</td>
+                                <td>${it.fb.toFixed(6)}</td>
+                                <td>${it.errorAbs.toFixed(10)}</td>
+                                <td>${it.errorRel.toFixed(4)}%</td>
                             </tr>
                         `;
                     });
@@ -1553,6 +1984,9 @@
                 }
                 
                 document.getElementById('falsepos-results').classList.add('show');
+                
+                // Auto-graficar
+                setTimeout(() => graphFunction('falsePosition'), 100);
                 
             } catch (error) {
                 alert('Error: Verifica los datos ingresados.\n' + error.message);
@@ -1565,7 +1999,8 @@
             document.getElementById('falsepos-b').value = '';
             document.getElementById('falsepos-tolerance').value = '0.0001';
             document.getElementById('falsepos-results').classList.remove('show');
-            document.getElementById('falsePosition-graph').classList.remove('show');
+            document.getElementById('falsepos-graph').classList.remove('show');
+            delete lastResults['falsePosition'];
         }
 
         // Newton-Raphson
@@ -1593,7 +2028,7 @@
                     
                     x = x - fx / fpx;
                     
-                    const errorRel = Math.abs((x - prevX) / x) * 100;
+                    const errorRel = iter > 0 ? Math.abs((x - prevX) / x) * 100 : 100;
                     
                     iterations.push({
                         iter: iter + 1,
@@ -1607,6 +2042,9 @@
                     iter++;
                     
                 } while (Math.abs(x - prevX) > tolerance && iter < maxIter);
+                
+                // Guardar resultado
+                lastResults['newtonRaphson'] = { root: x };
                 
                 // Mostrar resultados
                 const output = document.getElementById('newton-output');
@@ -1648,11 +2086,11 @@
                         tableHTML += `
                             <tr>
                                 <td>${it.iter}</td>
-                                <td>${it.x.toFixed(8)}</td>
-                                <td>${it.fx.toFixed(10)}</td>
+                                <td>${it.x.toFixed(10)}</td>
+                                <td>${it.fx.toFixed(12)}</td>
                                 <td>${it.fpx.toFixed(8)}</td>
                                 <td>${it.error.toFixed(10)}</td>
-                                <td>${it.errorRel.toFixed(2)}%</td>
+                                <td>${it.errorRel.toFixed(4)}%</td>
                             </tr>
                         `;
                     });
@@ -1662,6 +2100,9 @@
                 }
                 
                 document.getElementById('newton-results').classList.add('show');
+                
+                // Auto-graficar
+                setTimeout(() => graphFunction('newtonRaphson'), 100);
                 
             } catch (error) {
                 alert('Error: Verifica las funciones ingresadas.\n' + error.message);
@@ -1675,7 +2116,8 @@
             document.getElementById('newton-tolerance').value = '0.0001';
             document.getElementById('newton-maxiter').value = '100';
             document.getElementById('newton-results').classList.remove('show');
-            document.getElementById('newtonRaphson-graph').classList.remove('show');
+            document.getElementById('newton-graph').classList.remove('show');
+            delete lastResults['newtonRaphson'];
         }
 
         // Método de la Secante
@@ -1701,7 +2143,7 @@
                     
                     x2 = x1 - (f1 * (x1 - x0)) / (f1 - f0);
                     
-                    const errorRel = Math.abs((x2 - x1) / x2) * 100;
+                    const errorRel = iter > 0 ? Math.abs((x2 - x1) / x2) * 100 : 100;
                     
                     iterations.push({
                         iter: iter + 1,
@@ -1720,6 +2162,9 @@
                     iter++;
                     
                 } while (Math.abs(x2 - x0) > tolerance && iter < 100);
+                
+                // Guardar resultado
+                lastResults['secant'] = { root: x2 };
                 
                 // Mostrar resultados
                 const output = document.getElementById('secant-output');
@@ -1750,6 +2195,8 @@
                                         <th>x₀</th>
                                         <th>x₁</th>
                                         <th>x₂</th>
+                                        <th>f(x₀)</th>
+                                        <th>f(x₁)</th>
                                         <th>f(x₂)</th>
                                         <th>Error Abs</th>
                                         <th>Error Rel (%)</th>
@@ -1762,12 +2209,14 @@
                         tableHTML += `
                             <tr>
                                 <td>${it.iter}</td>
-                                <td>${it.x0.toFixed(6)}</td>
-                                <td>${it.x1.toFixed(6)}</td>
-                                <td>${it.x2.toFixed(8)}</td>
-                                <td>${it.f2.toFixed(10)}</td>
+                                <td>${it.x0.toFixed(8)}</td>
+                                <td>${it.x1.toFixed(8)}</td>
+                                <td>${it.x2.toFixed(10)}</td>
+                                <td>${it.f0.toFixed(10)}</td>
+                                <td>${it.f1.toFixed(10)}</td>
+                                <td>${it.f2.toFixed(12)}</td>
                                 <td>${it.error.toFixed(10)}</td>
-                                <td>${it.errorRel.toFixed(2)}%</td>
+                                <td>${it.errorRel.toFixed(4)}%</td>
                             </tr>
                         `;
                     });
@@ -1777,6 +2226,9 @@
                 }
                 
                 document.getElementById('secant-results').classList.add('show');
+                
+                // Auto-graficar
+                setTimeout(() => graphFunction('secant'), 100);
                 
             } catch (error) {
                 alert('Error: Verifica los datos ingresados.\n' + error.message);
@@ -1790,20 +2242,34 @@
             document.getElementById('secant-tolerance').value = '0.0001';
             document.getElementById('secant-results').classList.remove('show');
             document.getElementById('secant-graph').classList.remove('show');
+            delete lastResults['secant'];
         }
 
-        // Método de Müller
+        // MÉTODO DE MÜLLER
         function calculateMuller() {
             try {
-                const func = parseFunction(document.getElementById('muller-function').value);
+                const funcStr = document.getElementById('muller-function').value;
+                if (!funcStr) {
+                    alert('Por favor ingresa una función');
+                    return;
+                }
+                
+                const func = parseFunction(funcStr);
                 let x0 = parseFloat(document.getElementById('muller-x0').value);
                 let x1 = parseFloat(document.getElementById('muller-x1').value);
                 let x2 = parseFloat(document.getElementById('muller-x2').value);
                 const tolerance = parseFloat(document.getElementById('muller-tolerance').value);
                 
+                if (isNaN(x0) || isNaN(x1) || isNaN(x2) || isNaN(tolerance)) {
+                    alert('Por favor ingresa todos los valores numéricos requeridos');
+                    return;
+                }
+                
                 let iterations = [];
                 let iter = 0;
-                let x3, prevX = x2;
+                let x3;
+                let prevX = x2;
+                let errorRel = 100;
                 
                 do {
                     const f0 = func(x0);
@@ -1817,7 +2283,7 @@
                     const d = (delta2 - delta1) / (h2 + h1);
                     
                     const b = delta2 + h2 * d;
-                    const D = Math.sqrt(b * b - 4 * f2 * d);
+                    const D = Math.sqrt(Math.abs(b * b - 4 * f2 * d));
                     
                     let E;
                     if (Math.abs(b - D) < Math.abs(b + D)) {
@@ -1829,7 +2295,9 @@
                     const h = -2 * f2 / E;
                     x3 = x2 + h;
                     
-                    const errorRel = iter > 0 ? Math.abs((x3 - prevX) / x3) * 100 : 100;
+                    if (iter > 0) {
+                        errorRel = Math.abs((x3 - prevX) / x3) * 100;
+                    }
                     
                     iterations.push({
                         iter: iter + 1,
@@ -1838,7 +2306,7 @@
                         x2: x2,
                         x3: x3,
                         f3: func(x3),
-                        error: Math.abs(h),
+                        errorAbs: Math.abs(h),
                         errorRel: errorRel
                     });
                     
@@ -1848,7 +2316,10 @@
                     x2 = x3;
                     iter++;
                     
-                } while (Math.abs(func(x3)) > tolerance && iter < 100);
+                } while (errorRel > (tolerance * 100) && iter < 100 && Math.abs(func(x3)) > 1e-10);
+                
+                // Guardar resultado
+                lastResults['muller'] = { root: x3 };
                 
                 // Mostrar resultados
                 const output = document.getElementById('muller-output');
@@ -1865,7 +2336,20 @@
                         <span class="result-label">Iteraciones:</span>
                         <span class="result-value">${iter}</span>
                     </div>
+                    <div class="result-item">
+                        <span class="result-label">Error relativo final:</span>
+                        <span class="result-value">${errorRel.toFixed(4)}%</span>
+                    </div>
                 `;
+                
+                if (errorRel <= 5) {
+                    output.innerHTML += `
+                        <div class="result-item" style="background: #d4edda; color: #155724;">
+                            <span class="result-label">✅ Criterio cumplido:</span>
+                            <span class="result-value">Error relativo < 5%</span>
+                        </div>
+                    `;
+                }
                 
                 // Tabla de iteraciones
                 if (iterations.length > 0) {
@@ -1898,8 +2382,8 @@
                                 <td>${it.x2.toFixed(6)}</td>
                                 <td>${it.x3.toFixed(8)}</td>
                                 <td>${it.f3.toFixed(10)}</td>
-                                <td>${it.error.toFixed(10)}</td>
-                                <td>${it.errorRel.toFixed(2)}%</td>
+                                <td>${it.errorAbs.toFixed(10)}</td>
+                                <td>${it.errorRel.toFixed(4)}%</td>
                             </tr>
                         `;
                     });
@@ -1910,8 +2394,17 @@
                 
                 document.getElementById('muller-results').classList.add('show');
                 
+                // Auto-graficar
+                setTimeout(() => graphFunction('muller'), 100);
+                
             } catch (error) {
-                alert('Error: Verifica los datos ingresados.\n' + error.message);
+                alert('Error en el cálculo. Verifica que:\n\n' +
+                      '1. La función esté escrita correctamente\n' +
+                      '   • Usa * para multiplicación (3*x, no 3x)\n' +
+                      '   • Usa ^ para potencias (x^2)\n' +
+                      '   • Funciones: sin(x), cos(x), exp(x), ln(x)\n\n' +
+                      '2. Todos los campos tengan valores\n\n' +
+                      'Error específico: ' + error.message);
             }
         }
 
@@ -1920,40 +2413,441 @@
             document.getElementById('muller-x0').value = '';
             document.getElementById('muller-x1').value = '';
             document.getElementById('muller-x2').value = '';
-            document.getElementById('muller-tolerance').value = '0.0001';
+            document.getElementById('muller-tolerance').value = '0.05';
             document.getElementById('muller-results').classList.remove('show');
             document.getElementById('muller-graph').classList.remove('show');
+            delete lastResults['muller'];
         }
 
-        // El resto de funciones continúa igual (Lagrange, Taylor, etc.)
-        // Por brevedad no las repito todas, pero mantienen la misma estructura
-        
-        // Función factorial auxiliar
-        function factorial(n) {
-            if (n <= 1) return 1;
-            return n * factorial(n - 1);
-        }
-
-        // Funciones para inputs dinámicos
+        // INTERPOLACIÓN DE LAGRANGE
         function updateLagrangeInputs() {
             const n = parseInt(document.getElementById('lagrange-points').value);
             const container = document.getElementById('lagrange-inputs');
             
-            let html = '<div class="input-row">';
+            let html = '<h4>Ingrese los puntos (x, y):</h4><div class="input-row">';
             for (let i = 0; i < n; i++) {
                 html += `
                     <div class="input-group">
                         <label>Punto ${i + 1}:</label>
-                        <input type="number" id="lag-x${i}" placeholder="x${i}" style="width: 48%; display: inline-block;">
-                        <input type="number" id="lag-y${i}" placeholder="y${i}" style="width: 48%; display: inline-block; margin-left: 4%;">
+                        <input type="number" id="lag-x${i}" placeholder="x${i}" style="width: 48%; display: inline-block;" step="any">
+                        <input type="number" id="lag-y${i}" placeholder="y${i}" style="width: 48%; display: inline-block; margin-left: 4%;" step="any">
                     </div>
                 `;
+                if ((i + 1) % 2 === 0 && i < n - 1) {
+                    html += '</div><div class="input-row">';
+                }
             }
             html += '</div>';
             
             container.innerHTML = html;
         }
 
+        function calculateLagrange() {
+            try {
+                const n = parseInt(document.getElementById('lagrange-points').value);
+                const xValue = parseFloat(document.getElementById('lagrange-interpolate').value);
+                
+                if (isNaN(xValue)) {
+                    alert('Por favor ingresa el valor a interpolar');
+                    return;
+                }
+                
+                let points = [];
+                for (let i = 0; i < n; i++) {
+                    const x = parseFloat(document.getElementById(`lag-x${i}`).value);
+                    const y = parseFloat(document.getElementById(`lag-y${i}`).value);
+                    if (isNaN(x) || isNaN(y)) {
+                        alert(`Por favor ingresa todos los puntos correctamente`);
+                        return;
+                    }
+                    points.push({x: x, y: y});
+                }
+                
+                // Calcular interpolación de Lagrange
+                let result = 0;
+                let polynomial = '';
+                
+                for (let i = 0; i < n; i++) {
+                    let Li = 1;
+                    let term = `${points[i].y}`;
+                    
+                    for (let j = 0; j < n; j++) {
+                        if (i !== j) {
+                            Li *= (xValue - points[j].x) / (points[i].x - points[j].x);
+                            term += ` * ((x - ${points[j].x}) / (${points[i].x} - ${points[j].x}))`;
+                        }
+                    }
+                    
+                    result += points[i].y * Li;
+                    if (i > 0) polynomial += ' + ';
+                    polynomial += term;
+                }
+                
+                // Mostrar resultados
+                const output = document.getElementById('lagrange-output');
+                output.innerHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Valor interpolado P(${xValue}):</span>
+                        <span class="result-value">${result.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Polinomio de Lagrange:</span>
+                        <span class="result-value" style="font-size: 0.9rem;">${polynomial}</span>
+                    </div>
+                `;
+                
+                document.getElementById('lagrange-results').classList.add('show');
+                
+            } catch (error) {
+                alert('Error en el cálculo: ' + error.message);
+            }
+        }
+
+        function clearLagrange() {
+            document.getElementById('lagrange-points').value = '3';
+            document.getElementById('lagrange-interpolate').value = '';
+            updateLagrangeInputs();
+            document.getElementById('lagrange-results').classList.remove('show');
+            document.getElementById('lagrange-graph').classList.remove('show');
+        }
+
+        function graphLagrange() {
+            try {
+                const n = parseInt(document.getElementById('lagrange-points').value);
+                let points = [];
+                
+                for (let i = 0; i < n; i++) {
+                    const x = parseFloat(document.getElementById(`lag-x${i}`).value);
+                    const y = parseFloat(document.getElementById(`lag-y${i}`).value);
+                    if (!isNaN(x) && !isNaN(y)) {
+                        points.push({x: x, y: y});
+                    }
+                }
+                
+                if (points.length < 2) {
+                    alert('Necesitas al menos 2 puntos para graficar');
+                    return;
+                }
+                
+                // Generar puntos del polinomio
+                const xMin = Math.min(...points.map(p => p.x)) - 1;
+                const xMax = Math.max(...points.map(p => p.x)) + 1;
+                const step = (xMax - xMin) / 200;
+                let polynomialPoints = [];
+                
+                for (let x = xMin; x <= xMax; x += step) {
+                    let y = 0;
+                    for (let i = 0; i < points.length; i++) {
+                        let Li = 1;
+                        for (let j = 0; j < points.length; j++) {
+                            if (i !== j) {
+                                Li *= (x - points[j].x) / (points[i].x - points[j].x);
+                            }
+                        }
+                        y += points[i].y * Li;
+                    }
+                    polynomialPoints.push({x: x, y: y});
+                }
+                
+                // Mostrar gráfica
+                document.getElementById('lagrange-graph').classList.add('show');
+                
+                if (charts['lagrange']) {
+                    charts['lagrange'].destroy();
+                }
+                
+                const ctx = document.getElementById('lagrange-canvas').getContext('2d');
+                charts['lagrange'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Polinomio de Lagrange',
+                            data: polynomialPoints,
+                            borderColor: 'rgb(140, 199, 62)',
+                            backgroundColor: 'rgba(140, 199, 62, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        }, {
+                            label: 'Puntos originales',
+                            data: points,
+                            backgroundColor: 'red',
+                            borderColor: 'red',
+                            pointRadius: 6,
+                            showLine: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'linear',
+                                position: 'bottom',
+                                title: { display: true, text: 'x' }
+                            },
+                            y: {
+                                type: 'linear',
+                                title: { display: true, text: 'y' }
+                            }
+                        }
+                    }
+                });
+                
+            } catch (error) {
+                alert('Error al graficar: ' + error.message);
+            }
+        }
+
+        // SERIES DE TAYLOR
+        function factorial(n) {
+            if (n <= 1) return 1;
+            return n * factorial(n - 1);
+        }
+
+        function calculateTaylor() {
+            try {
+                const func = document.getElementById('taylor-function').value;
+                const center = parseFloat(document.getElementById('taylor-center').value);
+                const terms = parseInt(document.getElementById('taylor-terms').value);
+                const evalPoint = parseFloat(document.getElementById('taylor-evaluate').value);
+                
+                let series = '';
+                let result = 0;
+                let approximations = [];
+                
+                for (let n = 0; n < terms; n++) {
+                    let coefficient = 0;
+                    let term = '';
+                    
+                    switch(func) {
+                        case 'sin':
+                            if (n % 4 === 1) coefficient = 1;
+                            else if (n % 4 === 3) coefficient = -1;
+                            else coefficient = 0;
+                            term = `${coefficient !== 0 ? (coefficient > 0 ? '+' : '') + coefficient : '0'} * (x${center !== 0 ? ` - ${center}` : ''})^${n} / ${factorial(n)}`;
+                            break;
+                        case 'cos':
+                            if (n % 4 === 0) coefficient = 1;
+                            else if (n % 4 === 2) coefficient = -1;
+                            else coefficient = 0;
+                            term = `${coefficient !== 0 ? (coefficient > 0 ? '+' : '') + coefficient : '0'} * (x${center !== 0 ? ` - ${center}` : ''})^${n} / ${factorial(n)}`;
+                            break;
+                        case 'exp':
+                            coefficient = 1;
+                            term = `1 * (x${center !== 0 ? ` - ${center}` : ''})^${n} / ${factorial(n)}`;
+                            break;
+                        case 'ln':
+                            if (n === 0) {
+                                coefficient = 0;
+                                term = '0';
+                            } else {
+                                coefficient = Math.pow(-1, n+1) / n;
+                                term = `${coefficient > 0 ? '+' : ''}${coefficient.toFixed(4)} * (x${center !== 0 ? ` - ${center}` : ''})^${n}`;
+                            }
+                            break;
+                    }
+                    
+                    if (coefficient !== 0) {
+                        const termValue = coefficient * Math.pow(evalPoint - center, n) / (func === 'ln' && n > 0 ? 1 : factorial(n));
+                        result += termValue;
+                        if (series !== '' && coefficient > 0) series += ' + ';
+                        series += term;
+                        
+                        approximations.push({
+                            term: n + 1,
+                            value: result,
+                            error: Math.abs(getTrueValue(func, evalPoint) - result)
+                        });
+                    }
+                }
+                
+                const trueValue = getTrueValue(func, evalPoint);
+                const finalError = Math.abs(trueValue - result);
+                
+                // Mostrar resultados
+                const output = document.getElementById('taylor-output');
+                output.innerHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Serie de Taylor:</span>
+                        <span class="result-value" style="font-size: 0.9rem;">${series}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Valor aproximado en x=${evalPoint}:</span>
+                        <span class="result-value">${result.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Valor real:</span>
+                        <span class="result-value">${trueValue.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Error absoluto:</span>
+                        <span class="result-value">${finalError.toFixed(8)}</span>
+                    </div>
+                `;
+                
+                // Tabla de aproximaciones
+                if (approximations.length > 0) {
+                    let tableHTML = `
+                        <div class="iterations-table">
+                            <h4>Aproximaciones por término</h4>
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Términos</th>
+                                        <th>Aproximación</th>
+                                        <th>Error Absoluto</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                    `;
+                    
+                    approximations.forEach(app => {
+                        tableHTML += `
+                            <tr>
+                                <td>${app.term}</td>
+                                <td>${app.value.toFixed(8)}</td>
+                                <td>${app.error.toFixed(8)}</td>
+                            </tr>
+                        `;
+                    });
+                    
+                    tableHTML += '</tbody></table></div>';
+                    output.innerHTML += tableHTML;
+                }
+                
+                document.getElementById('taylor-results').classList.add('show');
+                
+            } catch (error) {
+                alert('Error en el cálculo: ' + error.message);
+            }
+        }
+
+        function getTrueValue(func, x) {
+            switch(func) {
+                case 'sin': return Math.sin(x);
+                case 'cos': return Math.cos(x);
+                case 'exp': return Math.exp(x);
+                case 'ln': return Math.log(1 + x);
+                default: return 0;
+            }
+        }
+
+        function clearTaylor() {
+            document.getElementById('taylor-function').value = 'sin';
+            document.getElementById('taylor-center').value = '0';
+            document.getElementById('taylor-terms').value = '5';
+            document.getElementById('taylor-evaluate').value = '';
+            document.getElementById('taylor-results').classList.remove('show');
+            document.getElementById('taylor-graph').classList.remove('show');
+        }
+
+        function graphTaylor() {
+            try {
+                const func = document.getElementById('taylor-function').value;
+                const center = parseFloat(document.getElementById('taylor-center').value);
+                const terms = parseInt(document.getElementById('taylor-terms').value);
+                
+                // Rango para graficar
+                const xMin = center - 5;
+                const xMax = center + 5;
+                const step = (xMax - xMin) / 200;
+                
+                let realPoints = [];
+                let taylorPoints = [];
+                
+                for (let x = xMin; x <= xMax; x += step) {
+                    // Valor real
+                    const yReal = getTrueValue(func, x);
+                    if (isFinite(yReal) && Math.abs(yReal) < 100) {
+                        realPoints.push({x: x, y: yReal});
+                    }
+                    
+                    // Valor aproximado por Taylor
+                    let yTaylor = 0;
+                    for (let n = 0; n < terms; n++) {
+                        let coefficient = 0;
+                        
+                        switch(func) {
+                            case 'sin':
+                                if (n % 4 === 1) coefficient = 1;
+                                else if (n % 4 === 3) coefficient = -1;
+                                break;
+                            case 'cos':
+                                if (n % 4 === 0) coefficient = 1;
+                                else if (n % 4 === 2) coefficient = -1;
+                                break;
+                            case 'exp':
+                                coefficient = 1;
+                                break;
+                            case 'ln':
+                                if (n > 0) coefficient = Math.pow(-1, n+1) / n;
+                                break;
+                        }
+                        
+                        if (coefficient !== 0) {
+                            yTaylor += coefficient * Math.pow(x - center, n) / (func === 'ln' && n > 0 ? 1 : factorial(n));
+                        }
+                    }
+                    
+                    if (isFinite(yTaylor) && Math.abs(yTaylor) < 100) {
+                        taylorPoints.push({x: x, y: yTaylor});
+                    }
+                }
+                
+                // Mostrar gráfica
+                document.getElementById('taylor-graph').classList.add('show');
+                
+                if (charts['taylor']) {
+                    charts['taylor'].destroy();
+                }
+                
+                const ctx = document.getElementById('taylor-canvas').getContext('2d');
+                charts['taylor'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Función real',
+                            data: realPoints,
+                            borderColor: 'rgb(140, 199, 62)',
+                            backgroundColor: 'rgba(140, 199, 62, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        }, {
+                            label: `Serie de Taylor (${terms} términos)`,
+                            data: taylorPoints,
+                            borderColor: 'rgb(91, 192, 222)',
+                            backgroundColor: 'rgba(91, 192, 222, 0.1)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            pointRadius: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'linear',
+                                position: 'bottom',
+                                title: { display: true, text: 'x' }
+                            },
+                            y: {
+                                type: 'linear',
+                                title: { display: true, text: 'y' }
+                            }
+                        }
+                    }
+                });
+                
+            } catch (error) {
+                alert('Error al graficar: ' + error.message);
+            }
+        }
+
+        // MÍNIMOS CUADRADOS
         function updateLSInputs() {
             const n = parseInt(document.getElementById('ls-points').value);
             const container = document.getElementById('ls-inputs');
@@ -1963,8 +2857,8 @@
                 html += `
                     <div class="input-group">
                         <label>Punto ${i + 1}:</label>
-                        <input type="number" id="ls-x${i}" placeholder="x${i}" style="width: 48%; display: inline-block;">
-                        <input type="number" id="ls-y${i}" placeholder="y${i}" style="width: 48%; display: inline-block; margin-left: 4%;">
+                        <input type="number" id="ls-x${i}" placeholder="x${i}" style="width: 48%; display: inline-block;" step="any">
+                        <input type="number" id="ls-y${i}" placeholder="y${i}" style="width: 48%; display: inline-block; margin-left: 4%;" step="any">
                     </div>
                 `;
                 if ((i + 1) % 3 === 0 && i < n - 1) {
@@ -1976,9 +2870,1635 @@
             container.innerHTML = html;
         }
 
+        function calculateLeastSquares() {
+            try {
+                const n = parseInt(document.getElementById('ls-points').value);
+                const type = document.getElementById('ls-type').value;
+                
+                let points = [];
+                for (let i = 0; i < n; i++) {
+                    const x = parseFloat(document.getElementById(`ls-x${i}`).value);
+                    const y = parseFloat(document.getElementById(`ls-y${i}`).value);
+                    if (isNaN(x) || isNaN(y)) {
+                        alert('Por favor ingresa todos los puntos correctamente');
+                        return;
+                    }
+                    points.push({x: x, y: y});
+                }
+                
+                let equation = '';
+                let r2 = 0;
+                let coeffs = null;
+                
+                if (type === 'linear') {
+                    const result = linearRegression(points);
+                    equation = `y = ${result.a.toFixed(6)} + ${result.b.toFixed(6)}x`;
+                    r2 = result.r2;
+                    coeffs = result;
+                } else if (type === 'quadratic') {
+                    const result = quadraticRegression(points);
+                    equation = `y = ${result.a.toFixed(6)} + ${result.b.toFixed(6)}x + ${result.c.toFixed(6)}x²`;
+                    r2 = result.r2;
+                    coeffs = result;
+                }
+                
+                // Guardar para graficar
+                lastResults['leastSquares'] = { points, type, coeffs };
+                
+                // Mostrar resultados
+                const output = document.getElementById('ls-output');
+                output.innerHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Ecuación de regresión:</span>
+                        <span class="result-value">${equation}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Coeficiente de determinación (R²):</span>
+                        <span class="result-value">${r2.toFixed(6)}</span>
+                    </div>
+                `;
+                
+                document.getElementById('ls-results').classList.add('show');
+                
+            } catch (error) {
+                alert('Error en el cálculo: ' + error.message);
+            }
+        }
+
+        function linearRegression(points) {
+            const n = points.length;
+            let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0, sumY2 = 0;
+            
+            points.forEach(p => {
+                sumX += p.x;
+                sumY += p.y;
+                sumXY += p.x * p.y;
+                sumX2 += p.x * p.x;
+                sumY2 += p.y * p.y;
+            });
+            
+            const b = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+            const a = (sumY - b * sumX) / n;
+            
+            // Calcular R²
+            const yMean = sumY / n;
+            let ssRes = 0, ssTot = 0;
+            points.forEach(p => {
+                const yPred = a + b * p.x;
+                ssRes += Math.pow(p.y - yPred, 2);
+                ssTot += Math.pow(p.y - yMean, 2);
+            });
+            const r2 = 1 - (ssRes / ssTot);
+            
+            return {a: a, b: b, r2: r2};
+        }
+
+        function quadraticRegression(points) {
+            const n = points.length;
+            let sumX = 0, sumY = 0, sumX2 = 0, sumX3 = 0, sumX4 = 0, sumXY = 0, sumX2Y = 0;
+            
+            points.forEach(p => {
+                sumX += p.x;
+                sumY += p.y;
+                sumX2 += p.x * p.x;
+                sumX3 += Math.pow(p.x, 3);
+                sumX4 += Math.pow(p.x, 4);
+                sumXY += p.x * p.y;
+                sumX2Y += p.x * p.x * p.y;
+            });
+            
+            // Resolver sistema de ecuaciones 3x3
+            const matrix = [
+                [n, sumX, sumX2, sumY],
+                [sumX, sumX2, sumX3, sumXY],
+                [sumX2, sumX3, sumX4, sumX2Y]
+            ];
+            
+            const coeffs = gaussianElimination(matrix);
+            const a = coeffs[0], b = coeffs[1], c = coeffs[2];
+            
+            // Calcular R²
+            const yMean = sumY / n;
+            let ssRes = 0, ssTot = 0;
+            points.forEach(p => {
+                const yPred = a + b * p.x + c * p.x * p.x;
+                ssRes += Math.pow(p.y - yPred, 2);
+                ssTot += Math.pow(p.y - yMean, 2);
+            });
+            const r2 = 1 - (ssRes / ssTot);
+            
+            return {a: a, b: b, c: c, r2: r2};
+        }
+
+        function gaussianElimination(matrix) {
+            const n = matrix.length;
+            
+            // Eliminación hacia adelante
+            for (let i = 0; i < n; i++) {
+                // Pivote
+                let maxRow = i;
+                for (let k = i + 1; k < n; k++) {
+                    if (Math.abs(matrix[k][i]) > Math.abs(matrix[maxRow][i])) {
+                        maxRow = k;
+                    }
+                }
+                [matrix[i], matrix[maxRow]] = [matrix[maxRow], matrix[i]];
+                
+                // Hacer ceros debajo del pivote
+                for (let k = i + 1; k < n; k++) {
+                    const factor = matrix[k][i] / matrix[i][i];
+                    for (let j = i; j <= n; j++) {
+                        matrix[k][j] -= factor * matrix[i][j];
+                    }
+                }
+            }
+            
+            // Sustitución hacia atrás
+            const solution = new Array(n);
+            for (let i = n - 1; i >= 0; i--) {
+                solution[i] = matrix[i][n];
+                for (let j = i + 1; j < n; j++) {
+                    solution[i] -= matrix[i][j] * solution[j];
+                }
+                solution[i] /= matrix[i][i];
+            }
+            
+            return solution;
+        }
+
+        function clearLeastSquares() {
+            document.getElementById('ls-points').value = '5';
+            document.getElementById('ls-type').value = 'linear';
+            updateLSInputs();
+            document.getElementById('ls-results').classList.remove('show');
+            document.getElementById('leastSquares-graph').classList.remove('show');
+            delete lastResults['leastSquares'];
+        }
+
+        function graphLeastSquares() {
+            try {
+                if (!lastResults['leastSquares']) {
+                    alert('Primero calcula la regresión');
+                    return;
+                }
+                
+                const { points, type, coeffs } = lastResults['leastSquares'];
+                
+                // Generar puntos de la curva
+                const xMin = Math.min(...points.map(p => p.x)) - 1;
+                const xMax = Math.max(...points.map(p => p.x)) + 1;
+                const step = (xMax - xMin) / 200;
+                let curvePoints = [];
+                
+                for (let x = xMin; x <= xMax; x += step) {
+                    let y;
+                    if (type === 'linear') {
+                        y = coeffs.a + coeffs.b * x;
+                    } else if (type === 'quadratic') {
+                        y = coeffs.a + coeffs.b * x + coeffs.c * x * x;
+                    }
+                    curvePoints.push({x: x, y: y});
+                }
+                
+                // Mostrar gráfica
+                document.getElementById('leastSquares-graph').classList.add('show');
+                
+                if (charts['leastSquares']) {
+                    charts['leastSquares'].destroy();
+                }
+                
+                const ctx = document.getElementById('leastSquares-canvas').getContext('2d');
+                charts['leastSquares'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Curva de regresión',
+                            data: curvePoints,
+                            borderColor: 'rgb(140, 199, 62)',
+                            backgroundColor: 'rgba(140, 199, 62, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        }, {
+                            label: 'Datos originales',
+                            data: points,
+                            backgroundColor: 'red',
+                            borderColor: 'red',
+                            pointRadius: 6,
+                            showLine: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'linear',
+                                position: 'bottom',
+                                title: { display: true, text: 'x' }
+                            },
+                            y: {
+                                type: 'linear',
+                                title: { display: true, text: 'y' }
+                            }
+                        }
+                    }
+                });
+                
+            } catch (error) {
+                alert('Error al graficar: ' + error.message);
+            }
+        }
+
+        // INTEGRACIÓN - MÉTODO DE TRAPECIOS
+        function calculateTrapezoidal() {
+            try {
+                const func = parseFunction(document.getElementById('trap-function').value);
+                const a = parseFloat(document.getElementById('trap-a').value);
+                const b = parseFloat(document.getElementById('trap-b').value);
+                const n = parseInt(document.getElementById('trap-n').value);
+                
+                if (isNaN(a) || isNaN(b) || isNaN(n)) {
+                    alert('Por favor ingresa todos los valores correctamente');
+                    return;
+                }
+                
+                const h = (b - a) / n;
+                let sum = func(a) + func(b);
+                
+                for (let i = 1; i < n; i++) {
+                    const x = a + i * h;
+                    sum += 2 * func(x);
+                }
+                
+                const result = (h / 2) * sum;
+                
+                // Mostrar resultados
+                const output = document.getElementById('trap-output');
+                output.innerHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Integral aproximada:</span>
+                        <span class="result-value">${result.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tamaño de paso (h):</span>
+                        <span class="result-value">${h.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Número de intervalos:</span>
+                        <span class="result-value">${n}</span>
+                    </div>
+                `;
+                
+                document.getElementById('trap-results').classList.add('show');
+                
+            } catch (error) {
+                alert('Error en el cálculo: ' + error.message);
+            }
+        }
+
+        function clearTrapezoidal() {
+            document.getElementById('trap-function').value = '';
+            document.getElementById('trap-a').value = '';
+            document.getElementById('trap-b').value = '';
+            document.getElementById('trap-n').value = '100';
+            document.getElementById('trap-results').classList.remove('show');
+            document.getElementById('trapezoidal-graph').classList.remove('show');
+        }
+
+        // INTEGRACIÓN - MÉTODO DE SIMPSON
+        function calculateSimpson() {
+            try {
+                const func = parseFunction(document.getElementById('simpson-function').value);
+                const a = parseFloat(document.getElementById('simpson-a').value);
+                const b = parseFloat(document.getElementById('simpson-b').value);
+                let n = parseInt(document.getElementById('simpson-n').value);
+                
+                if (isNaN(a) || isNaN(b) || isNaN(n)) {
+                    alert('Por favor ingresa todos los valores correctamente');
+                    return;
+                }
+                
+                // n debe ser par
+                if (n % 2 !== 0) {
+                    n++;
+                    document.getElementById('simpson-n').value = n;
+                    alert(`n debe ser par. Se ajustó a ${n}`);
+                }
+                
+                const h = (b - a) / n;
+                let sum = func(a) + func(b);
+                
+                for (let i = 1; i < n; i++) {
+                    const x = a + i * h;
+                    if (i % 2 === 0) {
+                        sum += 2 * func(x);
+                    } else {
+                        sum += 4 * func(x);
+                    }
+                }
+                
+                const result = (h / 3) * sum;
+                
+                // Mostrar resultados
+                const output = document.getElementById('simpson-output');
+                output.innerHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Integral aproximada:</span>
+                        <span class="result-value">${result.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tamaño de paso (h):</span>
+                        <span class="result-value">${h.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Número de intervalos:</span>
+                        <span class="result-value">${n}</span>
+                    </div>
+                `;
+                
+                document.getElementById('simpson-results').classList.add('show');
+                
+            } catch (error) {
+                alert('Error en el cálculo: ' + error.message);
+            }
+        }
+
+        function clearSimpson() {
+            document.getElementById('simpson-function').value = '';
+            document.getElementById('simpson-a').value = '';
+            document.getElementById('simpson-b').value = '';
+            document.getElementById('simpson-n').value = '100';
+            document.getElementById('simpson-results').classList.remove('show');
+            document.getElementById('simpson-graph').classList.remove('show');
+        }
+
+        // DERIVACIÓN NUMÉRICA
+        function calculateDerivative() {
+            try {
+                const func = parseFunction(document.getElementById('deriv-function').value);
+                const point = parseFloat(document.getElementById('deriv-point').value);
+                const h = parseFloat(document.getElementById('deriv-h').value);
+                const type = document.getElementById('deriv-type').value;
+                
+                if (isNaN(point) || isNaN(h)) {
+                    alert('Por favor ingresa todos los valores correctamente');
+                    return;
+                }
+                
+                let derivative = 0;
+                let formula = '';
+                
+                switch(type) {
+                    case 'forward':
+                        derivative = (func(point + h) - func(point)) / h;
+                        formula = `f'(x) ≈ [f(x+h) - f(x)] / h`;
+                        break;
+                    case 'backward':
+                        derivative = (func(point) - func(point - h)) / h;
+                        formula = `f'(x) ≈ [f(x) - f(x-h)] / h`;
+                        break;
+                    case 'centered':
+                        derivative = (func(point + h) - func(point - h)) / (2 * h);
+                        formula = `f'(x) ≈ [f(x+h) - f(x-h)] / (2h)`;
+                        break;
+                }
+                
+                // Guardar para graficar
+                lastResults['derivative'] = { func, point, derivative };
+                
+                // Mostrar resultados
+                const output = document.getElementById('deriv-output');
+                output.innerHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Derivada aproximada en x=${point}:</span>
+                        <span class="result-value">${derivative.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Fórmula utilizada:</span>
+                        <span class="result-value">${formula}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Tamaño de paso (h):</span>
+                        <span class="result-value">${h}</span>
+                    </div>
+                `;
+                
+                document.getElementById('deriv-results').classList.add('show');
+                
+            } catch (error) {
+                alert('Error en el cálculo: ' + error.message);
+            }
+        }
+
+        function clearDerivative() {
+            document.getElementById('deriv-function').value = '';
+            document.getElementById('deriv-point').value = '';
+            document.getElementById('deriv-h').value = '0.001';
+            document.getElementById('deriv-type').value = 'forward';
+            document.getElementById('deriv-results').classList.remove('show');
+            document.getElementById('deriv-graph').classList.remove('show');
+            delete lastResults['derivative'];
+        }
+
+        function graphDerivative() {
+            try {
+                if (!lastResults['derivative']) {
+                    alert('Primero calcula la derivada');
+                    return;
+                }
+                
+                const { func, point, derivative } = lastResults['derivative'];
+                
+                // Rango para graficar
+                const xMin = point - 5;
+                const xMax = point + 5;
+                const step = (xMax - xMin) / 200;
+                
+                let funcPoints = [];
+                let tangentPoints = [];
+                
+                for (let x = xMin; x <= xMax; x += step) {
+                    try {
+                        const y = func(x);
+                        if (isFinite(y) && Math.abs(y) < 1000) {
+                            funcPoints.push({x: x, y: y});
+                        }
+                        
+                        // Recta tangente: y = f(point) + f'(point) * (x - point)
+                        const yTangent = func(point) + derivative * (x - point);
+                        if (isFinite(yTangent) && Math.abs(yTangent) < 1000) {
+                            tangentPoints.push({x: x, y: yTangent});
+                        }
+                    } catch(e) {}
+                }
+                
+                // Mostrar gráfica
+                document.getElementById('deriv-graph').classList.add('show');
+                
+                if (charts['derivative']) {
+                    charts['derivative'].destroy();
+                }
+                
+                const ctx = document.getElementById('deriv-canvas').getContext('2d');
+                charts['derivative'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'f(x)',
+                            data: funcPoints,
+                            borderColor: 'rgb(140, 199, 62)',
+                            backgroundColor: 'rgba(140, 199, 62, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        }, {
+                            label: 'Recta tangente',
+                            data: tangentPoints,
+                            borderColor: 'rgb(91, 192, 222)',
+                            backgroundColor: 'rgba(91, 192, 222, 0.1)',
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                            fill: false,
+                            pointRadius: 0
+                        }, {
+                            label: 'Punto de derivación',
+                            data: [{x: point, y: func(point)}],
+                            backgroundColor: 'red',
+                            borderColor: 'red',
+                            pointRadius: 8,
+                            showLine: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'linear',
+                                position: 'bottom',
+                                title: { display: true, text: 'x' }
+                            },
+                            y: {
+                                type: 'linear',
+                                title: { display: true, text: 'y' }
+                            }
+                        }
+                    }
+                });
+                
+            } catch (error) {
+                alert('Error al graficar: ' + error.message);
+            }
+        }
+
+        // MÉTODO DE EULER
+        function calculateEuler() {
+            try {
+                const func = parseFunction(document.getElementById('euler-function').value);
+                const x0 = parseFloat(document.getElementById('euler-x0').value);
+                const y0 = parseFloat(document.getElementById('euler-y0').value);
+                const xf = parseFloat(document.getElementById('euler-xf').value);
+                const h = parseFloat(document.getElementById('euler-h').value);
+                
+                if (isNaN(x0) || isNaN(y0) || isNaN(xf) || isNaN(h)) {
+                    alert('Por favor ingresa todos los valores correctamente');
+                    return;
+                }
+                
+                let results = [];
+                let x = x0, y = y0;
+                const steps = Math.ceil((xf - x0) / h);
+                
+                results.push({step: 0, x: x, y: y, slope: func(x, y)});
+                
+                for (let i = 1; i <= steps; i++) {
+                    const slope = func(x, y);
+                    y = y + h * slope;
+                    x = x0 + i * h;
+                    
+                    if (x <= xf) {
+                        results.push({step: i, x: x, y: y, slope: func(x, y)});
+                    }
+                }
+                
+                // Guardar para graficar
+                lastResults['euler'] = results;
+                
+                // Mostrar resultados
+                const output = document.getElementById('euler-output');
+                output.innerHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Valor final y(${xf}):</span>
+                        <span class="result-value">${results[results.length-1].y.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Número de pasos:</span>
+                        <span class="result-value">${steps}</span>
+                    </div>
+                `;
+                
+                // Tabla de resultados
+                let tableHTML = `
+                    <div class="iterations-table">
+                        <h4>Tabla de Iteraciones</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Paso</th>
+                                    <th>x</th>
+                                    <th>y</th>
+                                    <th>dy/dx</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                
+                results.forEach(result => {
+                    tableHTML += `
+                        <tr>
+                            <td>${result.step}</td>
+                            <td>${result.x.toFixed(6)}</td>
+                            <td>${result.y.toFixed(8)}</td>
+                            <td>${result.slope.toFixed(8)}</td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody></table></div>';
+                output.innerHTML += tableHTML;
+                
+                document.getElementById('euler-results').classList.add('show');
+                
+            } catch (error) {
+                alert('Error en el cálculo: ' + error.message);
+            }
+        }
+
+        function clearEuler() {
+            document.getElementById('euler-function').value = '';
+            document.getElementById('euler-x0').value = '';
+            document.getElementById('euler-y0').value = '';
+            document.getElementById('euler-xf').value = '';
+            document.getElementById('euler-h').value = '0.1';
+            document.getElementById('euler-results').classList.remove('show');
+            document.getElementById('euler-graph').classList.remove('show');
+            delete lastResults['euler'];
+        }
+
+        function graphEuler() {
+            try {
+                if (!lastResults['euler']) {
+                    alert('Primero calcula el método de Euler');
+                    return;
+                }
+                
+                const results = lastResults['euler'];
+                
+                // Convertir a formato de Chart.js
+                const points = results.map(r => ({x: r.x, y: r.y}));
+                
+                // Mostrar gráfica
+                document.getElementById('euler-graph').classList.add('show');
+                
+                if (charts['euler']) {
+                    charts['euler'].destroy();
+                }
+                
+                const ctx = document.getElementById('euler-canvas').getContext('2d');
+                charts['euler'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Solución por Euler',
+                            data: points,
+                            borderColor: 'rgb(140, 199, 62)',
+                            backgroundColor: 'rgba(140, 199, 62, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.1,
+                            pointRadius: 3,
+                            pointBackgroundColor: 'rgb(140, 199, 62)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'linear',
+                                position: 'bottom',
+                                title: { display: true, text: 'x' }
+                            },
+                            y: {
+                                type: 'linear',
+                                title: { display: true, text: 'y' }
+                            }
+                        }
+                    }
+                });
+                
+            } catch (error) {
+                alert('Error al graficar: ' + error.message);
+            }
+        }
+
+        // MÉTODO DE RUNGE-KUTTA
+        function calculateRungeKutta() {
+            try {
+                const func = parseFunction(document.getElementById('rk-function').value);
+                const x0 = parseFloat(document.getElementById('rk-x0').value);
+                const y0 = parseFloat(document.getElementById('rk-y0').value);
+                const xf = parseFloat(document.getElementById('rk-xf').value);
+                const h = parseFloat(document.getElementById('rk-h').value);
+                
+                if (isNaN(x0) || isNaN(y0) || isNaN(xf) || isNaN(h)) {
+                    alert('Por favor ingresa todos los valores correctamente');
+                    return;
+                }
+                
+                let results = [];
+                let x = x0, y = y0;
+                const steps = Math.ceil((xf - x0) / h);
+                
+                results.push({step: 0, x: x, y: y});
+                
+                for (let i = 1; i <= steps; i++) {
+                    const k1 = h * func(x, y);
+                    const k2 = h * func(x + h/2, y + k1/2);
+                    const k3 = h * func(x + h/2, y + k2/2);
+                    const k4 = h * func(x + h, y + k3);
+                    
+                    y = y + (k1 + 2*k2 + 2*k3 + k4) / 6;
+                    x = x0 + i * h;
+                    
+                    if (x <= xf) {
+                        results.push({step: i, x: x, y: y, k1: k1, k2: k2, k3: k3, k4: k4});
+                    }
+                }
+                
+                // Guardar para graficar
+                lastResults['rungeKutta'] = results;
+                
+                // Mostrar resultados
+                const output = document.getElementById('rk-output');
+                output.innerHTML = `
+                    <div class="result-item">
+                        <span class="result-label">Valor final y(${xf}):</span>
+                        <span class="result-value">${results[results.length-1].y.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Número de pasos:</span>
+                        <span class="result-value">${steps}</span>
+                    </div>
+                `;
+                
+                // Tabla de resultados
+                let tableHTML = `
+                    <div class="iterations-table">
+                        <h4>Tabla de Iteraciones</h4>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Paso</th>
+                                    <th>x</th>
+                                    <th>y</th>
+                                    <th>k1</th>
+                                    <th>k2</th>
+                                    <th>k3</th>
+                                    <th>k4</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                `;
+                
+                results.forEach(result => {
+                    tableHTML += `
+                        <tr>
+                            <td>${result.step}</td>
+                            <td>${result.x.toFixed(6)}</td>
+                            <td>${result.y.toFixed(8)}</td>
+                            <td>${result.k1 ? result.k1.toFixed(6) : '-'}</td>
+                            <td>${result.k2 ? result.k2.toFixed(6) : '-'}</td>
+                            <td>${result.k3 ? result.k3.toFixed(6) : '-'}</td>
+                            <td>${result.k4 ? result.k4.toFixed(6) : '-'}</td>
+                        </tr>
+                    `;
+                });
+                
+                tableHTML += '</tbody></table></div>';
+                output.innerHTML += tableHTML;
+                
+                document.getElementById('rk-results').classList.add('show');
+                
+            } catch (error) {
+                alert('Error en el cálculo: ' + error.message);
+            }
+        }
+
+        function clearRungeKutta() {
+            document.getElementById('rk-function').value = '';
+            document.getElementById('rk-x0').value = '';
+            document.getElementById('rk-y0').value = '';
+            document.getElementById('rk-xf').value = '';
+            document.getElementById('rk-h').value = '0.1';
+            document.getElementById('rk-results').classList.remove('show');
+            document.getElementById('rungeKutta-graph').classList.remove('show');
+            delete lastResults['rungeKutta'];
+        }
+
+        function graphRungeKutta() {
+            try {
+                if (!lastResults['rungeKutta']) {
+                    alert('Primero calcula el método de Runge-Kutta');
+                    return;
+                }
+                
+                const results = lastResults['rungeKutta'];
+                
+                // Convertir a formato de Chart.js
+                const points = results.map(r => ({x: r.x, y: r.y}));
+                
+                // Mostrar gráfica
+                document.getElementById('rungeKutta-graph').classList.add('show');
+                
+                if (charts['rungeKutta']) {
+                    charts['rungeKutta'].destroy();
+                }
+                
+                const ctx = document.getElementById('rungeKutta-canvas').getContext('2d');
+                charts['rungeKutta'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Solución por Runge-Kutta',
+                            data: points,
+                            borderColor: 'rgb(91, 192, 222)',
+                            backgroundColor: 'rgba(91, 192, 222, 0.1)',
+                            borderWidth: 2,
+                            fill: false,
+                            tension: 0.1,
+                            pointRadius: 3,
+                            pointBackgroundColor: 'rgb(91, 192, 222)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: {
+                                type: 'linear',
+                                position: 'bottom',
+                                title: { display: true, text: 'x' }
+                            },
+                            y: {
+                                type: 'linear',
+                                title: { display: true, text: 'y' }
+                            }
+                        }
+                    }
+                });
+                
+            } catch (error) {
+                alert('Error al graficar: ' + error.message);
+            }
+        }
+
         // Inicialización
         window.onload = function() {
+            // Mostrar pantalla de bienvenida
             document.getElementById('welcome').classList.add('active');
+            // Inicializar inputs dinámicos
+            updateLagrangeInputs();
+            updateLSInputs();
+        }
+
+        // ==================== 🤖 ASISTENTE IA ====================
+        
+        // Variable global para almacenar el análisis
+        let aiAnalysisData = null;
+
+        // Librería de problemas ejemplo
+        const aiProblemLibrary = {
+            bisection1: `Un tanque esférico de radio R = 3 metros se usa para almacenar agua. El volumen del líquido se calcula con la fórmula:
+
+V = π*h^2 * (3*R - h) / 3
+
+donde V es el volumen en m³ y h es la profundidad del agua en metros.
+
+Si el tanque debe contener 30 m³ de agua, ¿a qué profundidad debe llenarse? Use el método de bisección en el intervalo [0, 6] con tolerancia de 0.001.`,
+            
+            newton1: `Encuentra la raíz de la ecuación f(x) = x^3 - 2*x - 5 = 0 usando el método de Newton-Raphson. La derivada es f'(x) = 3*x^2 - 2. Usa un valor inicial de x₀ = 2 y una tolerancia de 0.0001.`,
+            
+            integration1: `Calcula el área bajo la curva f(x) = x^2 + 2*x + 1 desde x = 0 hasta x = 2 usando el método de trapecios con 100 intervalos.`,
+            
+            euler1: `Resuelve la ecuación diferencial dy/dx = x + y con condición inicial y(0) = 1. Encuentra y(2) usando el método de Euler con un tamaño de paso h = 0.1.`,
+            
+            lagrange1: `Dados los puntos (1, 2), (2, 5), (3, 10), (4, 17), usa interpolación de Lagrange para estimar el valor en x = 2.5.`
+        };
+
+        // Cargar problema de la librería
+        function loadAIProblem(problemId) {
+            const problem = aiProblemLibrary[problemId];
+            if (problem) {
+                document.getElementById('ai-problem-text').value = problem;
+                // Auto-analizar
+                setTimeout(() => analyzeAIProblem(), 300);
+            }
+        }
+
+        // Función principal de análisis
+        function analyzeAIProblem() {
+            const problemText = document.getElementById('ai-problem-text').value.trim();
+            
+            if (!problemText) {
+                alert('Por favor escribe o pega un problema primero');
+                return;
+            }
+
+            // Convertir a minúsculas para análisis
+            const textLower = problemText.toLowerCase();
+            
+            // Detectar método numérico
+            const method = detectMethod(textLower);
+            
+            // Extraer datos según el método
+            const data = extractData(problemText, textLower, method);
+            
+            // Guardar análisis
+            aiAnalysisData = {
+                method: method,
+                data: data,
+                originalText: problemText
+            };
+            
+            // Mostrar análisis
+            displayAnalysis(method, data);
+        }
+
+        // Detectar qué método usar
+        function detectMethod(text) {
+            const methodPatterns = {
+                bisection: ['bisección', 'biseccion', 'bisection', 'intervalo cerrado', 'cambio de signo'],
+                falsePosition: ['punto falso', 'regula falsi', 'false position', 'falsa posición'],
+                newtonRaphson: ['newton', 'raphson', 'newton-raphson', 'tangente', 'derivada'],
+                secant: ['secante', 'secant', 'dos puntos iniciales'],
+                muller: ['müller', 'muller', 'parábola', 'tres puntos'],
+                lagrange: ['lagrange', 'interpolación', 'interpolar', 'puntos dados', 'estimar'],
+                taylor: ['taylor', 'mclaurin', 'serie', 'expansión'],
+                leastSquares: ['mínimos cuadrados', 'regresión', 'ajuste', 'least squares'],
+                trapezoidal: ['trapecio', 'trapezoidal', 'área bajo', 'integrar'],
+                simpson: ['simpson', 'parábolas'],
+                derivative: ['derivada', 'derivative', 'pendiente', 'tasa de cambio'],
+                euler: ['euler', 'ecuación diferencial', 'dy/dx', 'edo'],
+                rungeKutta: ['runge-kutta', 'runge kutta', 'rk4', 'cuarto orden']
+            };
+            
+            let detectedMethod = null;
+            let maxMatches = 0;
+            
+            for (const [method, keywords] of Object.entries(methodPatterns)) {
+                let matches = 0;
+                for (const keyword of keywords) {
+                    if (text.includes(keyword)) {
+                        matches++;
+                    }
+                }
+                if (matches > maxMatches) {
+                    maxMatches = matches;
+                    detectedMethod = method;
+                }
+            }
+            
+            return detectedMethod || 'unknown';
+        }
+
+        // Extraer datos del problema
+        function extractData(text, textLower, method) {
+            const data = {};
+            
+            // Detectar la variable principal (x, h, t, etc.)
+            const varMatch = text.match(/\b([a-zA-Z])\s*=/);
+            if (varMatch) {
+                data.mainVariable = varMatch[1];
+            }
+            
+            // Detectar valor objetivo (ej: V = 30, debe contener 30 m³)
+            const targetMatch = text.match(/contener?\s+(\d+\.?\d*)/i) ||
+                               text.match(/=\s*(\d+\.?\d*)\s*m[³3]/i) ||
+                               text.match(/debe\s+ser\s+(\d+\.?\d*)/i);
+            if (targetMatch) {
+                data.targetValue = parseFloat(targetMatch[1]);
+            }
+            
+            // Extraer ecuación/función - MEJORADO
+            const funcPatterns = [
+                /V\s*=\s*([^,\n\.]+)/i,
+                /f\(.\)\s*=\s*([^,\n\.]+)/i,
+                /ecuaci[óo]n:?\s*([^,\n\.]+)/i,
+                /funci[óo]n:?\s*([^,\n\.]+)/i,
+                /volumen.*?=\s*([^,\n\.]+)/i
+            ];
+            
+            for (const pattern of funcPatterns) {
+                const match = text.match(pattern);
+                if (match) {
+                    data.function = match[1].trim();
+                    break;
+                }
+            }
+            
+            // Si hay valor objetivo y función, crear ecuación igualada a cero
+            if (data.function && data.targetValue !== undefined) {
+                data.originalFunction = data.function;
+                data.function = `(${data.function}) - ${data.targetValue}`;
+            }
+            
+            // Extraer derivada
+            const derivMatch = text.match(/f['′]\(.\)\s*=\s*([^,\n\.]+)/i);
+            if (derivMatch) {
+                data.derivative = derivMatch[1].trim();
+            }
+            
+            // Extraer EDO
+            const edoMatch = text.match(/dy\/dx\s*=\s*([^,\n\.]+)/i) ||
+                            text.match(/d[a-z]\/d[a-z]\s*=\s*([^,\n\.]+)/i);
+            if (edoMatch) {
+                data.edo = edoMatch[1].trim();
+            }
+            
+            // Extraer números
+            const numbers = text.match(/[-+]?\d*\.?\d+/g);
+            if (numbers) {
+                data.numbers = numbers.map(n => parseFloat(n));
+            }
+            
+            // Extraer parámetros (R = 3, etc.)
+            const paramMatches = text.matchAll(/([A-Z])\s*=\s*([\d.]+)/g);
+            data.parameters = {};
+            for (const match of paramMatches) {
+                data.parameters[match[1]] = parseFloat(match[2]);
+            }
+            
+            // Sustituir parámetros en la función
+            if (data.function && Object.keys(data.parameters).length > 0) {
+                let processedFunc = data.function;
+                for (const [param, value] of Object.entries(data.parameters)) {
+                    // Reemplazar R por su valor
+                    processedFunc = processedFunc.replace(new RegExp(`\\b${param}\\b`, 'g'), value.toString());
+                }
+                data.processedFunction = processedFunc;
+            }
+            
+            // Extraer intervalo [a, b]
+            const intervalMatch = text.match(/\[(\d+\.?\d*)\s*,\s*(\d+\.?\d*)\]/);
+            if (intervalMatch) {
+                data.interval = {
+                    a: parseFloat(intervalMatch[1]),
+                    b: parseFloat(intervalMatch[2])
+                };
+            }
+            
+            // Extraer tolerancia
+            const tolMatch = text.match(/tolerancia[^\d]*([\d.]+)/i) || 
+                            text.match(/error[^\d]*([\d.]+)/i) ||
+                            text.match(/precision[^\d]*([\d.]+)/i);
+            if (tolMatch) {
+                data.tolerance = parseFloat(tolMatch[1]);
+            }
+            
+            // Extraer valor inicial
+            const x0Match = text.match(/x[₀0]\s*=\s*([\d.]+)/i) || 
+                           text.match(/valor inicial[^\d]*([\d.]+)/i);
+            if (x0Match) {
+                data.x0 = parseFloat(x0Match[1]);
+            }
+            
+            const y0Match = text.match(/y[₀0]\s*=\s*([\d.]+)/i) ||
+                           text.match(/y\(([\d.]+)\)\s*=\s*([\d.]+)/i);
+            if (y0Match) {
+                data.y0 = parseFloat(y0Match[y0Match.length - 1]);
+            }
+            
+            // Extraer paso
+            const stepMatch = text.match(/h\s*=\s*([\d.]+)/i) ||
+                             text.match(/paso[^\d]*([\d.]+)/i);
+            if (stepMatch) {
+                data.step = parseFloat(stepMatch[1]);
+            }
+            
+            // Extraer puntos para Lagrange
+            const pointsMatch = text.match(/\((\d+\.?\d*)\s*,\s*(\d+\.?\d*)\)/g);
+            if (pointsMatch && method === 'lagrange') {
+                data.points = pointsMatch.map(p => {
+                    const coords = p.match(/\((\d+\.?\d*)\s*,\s*(\d+\.?\d*)\)/);
+                    return {
+                        x: parseFloat(coords[1]),
+                        y: parseFloat(coords[2])
+                    };
+                });
+            }
+            
+            // Extraer valor a interpolar
+            const interpMatch = text.match(/en\s+[a-z]\s*=\s*([\d.]+)/i) ||
+                               text.match(/estimar.*?([\d.]+)/i);
+            if (interpMatch && method === 'lagrange') {
+                data.interpolateAt = parseFloat(interpMatch[1]);
+            }
+            
+            // Extraer límites de integración
+            const limitsMatch = text.match(/desde\s+[a-z]\s*=\s*([\d.]+)\s+hasta\s+[a-z]\s*=\s*([\d.]+)/i);
+            if (limitsMatch) {
+                data.integrationLimits = {
+                    a: parseFloat(limitsMatch[1]),
+                    b: parseFloat(limitsMatch[2])
+                };
+            }
+            
+            // Extraer número de intervalos
+            const intervalsMatch = text.match(/(\d+)\s+intervalos?/i);
+            if (intervalsMatch) {
+                data.intervals = parseInt(intervalsMatch[1]);
+            }
+            
+            return data;
+        }
+
+        // Mostrar análisis
+        function displayAnalysis(method, data) {
+            const methodNames = {
+                bisection: 'Método de Bisección',
+                falsePosition: 'Método de Punto Falso',
+                newtonRaphson: 'Método de Newton-Raphson',
+                secant: 'Método de la Secante',
+                muller: 'Método de Müller',
+                lagrange: 'Interpolación de Lagrange',
+                taylor: 'Series de Taylor',
+                leastSquares: 'Mínimos Cuadrados',
+                trapezoidal: 'Método de Trapecios',
+                simpson: 'Método de Simpson',
+                derivative: 'Derivación Numérica',
+                euler: 'Método de Euler',
+                rungeKutta: 'Runge-Kutta',
+                unknown: '❓ No detectado'
+            };
+            
+            let html = `
+                <div class="result-item" style="background: #fff;">
+                    <span class="result-label">🎯 Método detectado:</span>
+                    <span class="result-value" style="color: #667eea;">${methodNames[method] || 'Desconocido'}</span>
+                </div>
+            `;
+            
+            if (data.function) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">📐 Función extraída:</span>
+                        <span class="result-value" style="color: #764ba2; font-family: monospace;">${data.function}</span>
+                    </div>
+                `;
+            }
+            
+            if (data.derivative) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">📊 Derivada:</span>
+                        <span class="result-value" style="color: #764ba2; font-family: monospace;">${data.derivative}</span>
+                    </div>
+                `;
+            }
+            
+            if (data.edo) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">📈 EDO:</span>
+                        <span class="result-value" style="color: #764ba2; font-family: monospace;">${data.edo}</span>
+                    </div>
+                `;
+            }
+            
+            if (data.interval) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">📏 Intervalo:</span>
+                        <span class="result-value">[${data.interval.a}, ${data.interval.b}]</span>
+                    </div>
+                `;
+            }
+            
+            if (data.x0 !== undefined) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">📍 Valor inicial x₀:</span>
+                        <span class="result-value">${data.x0}</span>
+                    </div>
+                `;
+            }
+            
+            if (data.y0 !== undefined) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">📍 Valor inicial y₀:</span>
+                        <span class="result-value">${data.y0}</span>
+                    </div>
+                `;
+            }
+            
+            if (data.tolerance) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">🎯 Tolerancia:</span>
+                        <span class="result-value">${data.tolerance}</span>
+                    </div>
+                `;
+            }
+            
+            if (data.step) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">👣 Paso (h):</span>
+                        <span class="result-value">${data.step}</span>
+                    </div>
+                `;
+            }
+            
+            if (data.points) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">📍 Puntos detectados:</span>
+                        <span class="result-value">${data.points.length} puntos</span>
+                    </div>
+                `;
+            }
+            
+            if (data.integrationLimits) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">∫ Límites:</span>
+                        <span class="result-value">[${data.integrationLimits.a}, ${data.integrationLimits.b}]</span>
+                    </div>
+                `;
+            }
+            
+            if (data.intervals) {
+                html += `
+                    <div class="result-item" style="background: #fff;">
+                        <span class="result-label">🔢 Intervalos:</span>
+                        <span class="result-value">${data.intervals}</span>
+                    </div>
+                `;
+            }
+            
+            if (method === 'unknown') {
+                html += `
+                    <div class="result-item" style="background: #fff3cd; color: #856404;">
+                        <strong>⚠️ No se pudo detectar el método automáticamente.</strong><br>
+                        Por favor, revisa el problema o selecciona el método manualmente del menú lateral.
+                    </div>
+                `;
+            }
+            
+            document.getElementById('ai-analysis-output').innerHTML = html;
+            document.getElementById('ai-analysis').classList.add('show');
+            
+            // Mostrar botón de resolver si se detectó el método
+            if (method !== 'unknown') {
+                document.getElementById('ai-solve-btn').style.display = 'inline-block';
+            }
+        }
+
+        // Resolver problema automáticamente
+        function solveAIProblem() {
+            if (!aiAnalysisData) {
+                alert('Primero analiza el problema');
+                return;
+            }
+            
+            const { method, data } = aiAnalysisData;
+            
+            try {
+                switch(method) {
+                    case 'bisection':
+                        solveAIBisection(data);
+                        break;
+                    case 'newtonRaphson':
+                        solveAINewton(data);
+                        break;
+                    case 'trapezoidal':
+                        solveAITrapezoidal(data);
+                        break;
+                    case 'euler':
+                        solveAIEuler(data);
+                        break;
+                    case 'lagrange':
+                        solveAILagrange(data);
+                        break;
+                    default:
+                        alert('Solución automática aún no implementada para este método.\nPuedes usar el método manualmente del menú lateral.');
+                }
+            } catch (error) {
+                alert('Error al resolver: ' + error.message);
+            }
+        }
+
+        // Resolver bisección automáticamente
+        function solveAIBisection(data) {
+    const func = parseFunction(data.func);
+    let a = data.a, b = data.b;
+    const tol = data.tol;
+    const maxIter = 100;
+    
+    let fa = func(a);
+    let fb = func(b);
+    
+    if (fa * fb > 0) {
+        throw new Error('La función debe tener signos opuestos en los extremos');
+    }
+    
+    let iter = 0;
+    while (iter < maxIter) {
+        const c = (a + b) / 2;
+        const fc = func(c);
+        
+        if (Math.abs(fc) < tol || Math.abs(b - a) < tol) {
+            displayAISolution('bisection', c, fc, iter + 1, null, data.func);
+            return;
+        }
+        
+        if (func(a) * fc < 0) {
+            b = c;
+        } else {
+            a = c;
+        }
+        
+        iter++;
+    }
+    
+    throw new Error('No se alcanzó la convergencia');
+}
+        // Resolver Newton-Raphson automáticamente
+        function solveAINewton(data) {
+    const func = parseFunction(data.func);
+    let x = data.x0;
+    const tol = data.tol;
+    const maxIter = 100;
+    
+    for (let i = 0; i < maxIter; i++) {
+        const fx = func(x);
+        const fpx = derivative(func, x);
+        
+        if (Math.abs(fpx) < 1e-10) {
+            throw new Error('Derivada muy pequeña');
+        }
+        
+        const xNext = x - fx / fpx;
+        
+        if (Math.abs(xNext - x) < tol) {
+            displayAISolution('newtonRaphson', xNext, func(xNext), i + 1, null, data.func);
+            return;
+        }
+        
+        x = xNext;
+    }
+    
+    throw new Error('No se alcanzó la convergencia');
+}
+
+        // Resolver Trapecios automáticamente
+        function solveAITrapezoidal(data) {
+            if (!data.function || !data.integrationLimits) {
+                alert('Faltan datos: función y límites de integración requeridos');
+                return;
+            }
+            
+            const func = parseFunction(data.function);
+            const a = data.integrationLimits.a;
+            const b = data.integrationLimits.b;
+            const n = data.intervals || 100;
+            
+            const h = (b - a) / n;
+            let sum = func(a) + func(b);
+            
+            for (let i = 1; i < n; i++) {
+                const x = a + i * h;
+                sum += 2 * func(x);
+            }
+            
+            const result = (h / 2) * sum;
+            
+            displayAISolution('trapezoidal', result, null, n, null, data.function);
+        }
+
+        // Resolver Euler automáticamente
+        function solveAIEuler(data) {
+            if (!data.edo || data.x0 === undefined || data.y0 === undefined) {
+                alert('Faltan datos: EDO, x₀ e y₀ requeridos');
+                return;
+            }
+            
+            const func = parseFunction(data.edo);
+            const x0 = data.x0;
+            const y0 = data.y0;
+            const h = data.step || 0.1;
+            
+            // Buscar el valor final de x en los números
+            let xf = data.numbers ? Math.max(...data.numbers.filter(n => n > x0)) : x0 + 1;
+            
+            let results = [];
+            let x = x0, y = y0;
+            const steps = Math.ceil((xf - x0) / h);
+            
+            results.push({step: 0, x: x, y: y});
+            
+            for (let i = 1; i <= steps; i++) {
+                const slope = func(x, y);
+                y = y + h * slope;
+                x = x0 + i * h;
+                
+                if (x <= xf) {
+                    results.push({step: i, x: x, y: y});
+                }
+            }
+            
+            displayAISolution('euler', results[results.length-1].y, null, steps, results, data.edo);
+        }
+
+        // Resolver Lagrange automáticamente
+        function solveAILagrange(data) {
+            if (!data.points || data.interpolateAt === undefined) {
+                alert('Faltan datos: puntos y valor a interpolar requeridos');
+                return;
+            }
+            
+            const points = data.points;
+            const xValue = data.interpolateAt;
+            const n = points.length;
+            
+            let result = 0;
+            for (let i = 0; i < n; i++) {
+                let Li = 1;
+                for (let j = 0; j < n; j++) {
+                    if (i !== j) {
+                        Li *= (xValue - points[j].x) / (points[i].x - points[j].x);
+                    }
+                }
+                result += points[i].y * Li;
+            }
+            
+            displayAISolution('lagrange', result, null, n, points, 'Lagrange');
+        }
+
+        // Mostrar solución
+        function displayAISolution(method, result, fxValue, iterations, data, funcStr) {
+            let html = `
+                <div class="result-item" style="background: #d4edda; border-left: 5px solid #28a745;">
+                    <span class="result-label" style="font-size: 1.2rem;">✅ ¡Problema Resuelto!</span>
+                </div>
+            `;
+            
+            if (method === 'bisection' || method === 'newtonRaphson') {
+                html += `
+                    <div class="result-item">
+                        <span class="result-label">🎯 Raíz encontrada:</span>
+                        <span class="result-value">x = ${result.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">📊 f(x):</span>
+                        <span class="result-value">${fxValue.toFixed(10)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">🔄 Iteraciones:</span>
+                        <span class="result-value">${iterations}</span>
+                    </div>
+                `;
+                
+                // Graficar
+                graphAISolution(method, funcStr, result);
+                
+            } else if (method === 'trapezoidal') {
+                html += `
+                    <div class="result-item">
+                        <span class="result-label">∫ Integral aproximada:</span>
+                        <span class="result-value">${result.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">🔢 Intervalos usados:</span>
+                        <span class="result-value">${iterations}</span>
+                    </div>
+                `;
+                
+                graphAISolution(method, funcStr, null);
+                
+            } else if (method === 'euler') {
+                html += `
+                    <div class="result-item">
+                        <span class="result-label">📈 Valor final y:</span>
+                        <span class="result-value">${result.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">👣 Pasos:</span>
+                        <span class="result-value">${iterations}</span>
+                    </div>
+                `;
+                
+                graphAISolution(method, null, null, data);
+                
+            } else if (method === 'lagrange') {
+                html += `
+                    <div class="result-item">
+                        <span class="result-label">📍 Valor interpolado:</span>
+                        <span class="result-value">${result.toFixed(8)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">🔢 Puntos usados:</span>
+                        <span class="result-value">${iterations}</span>
+                    </div>
+                `;
+                
+                graphAISolution(method, null, null, data);
+            }
+            
+            document.getElementById('ai-solution-output').innerHTML = html;
+            document.getElementById('ai-solution').classList.add('show');
+        }
+
+        // Graficar solución IA
+        function graphAISolution(method, funcStr, root, data) {
+            document.getElementById('ai-graph').classList.add('show');
+            
+            if (charts['ai']) {
+                charts['ai'].destroy();
+            }
+            
+            const ctx = document.getElementById('ai-canvas').getContext('2d');
+            
+            if (method === 'bisection' || method === 'newtonRaphson') {
+                const func = parseFunction(funcStr);
+                const xMin = root - 5;
+                const xMax = root + 5;
+                const step = (xMax - xMin) / 200;
+                
+                let points = [];
+                for (let x = xMin; x <= xMax; x += step) {
+                    try {
+                        const y = func(x);
+                        if (isFinite(y) && Math.abs(y) < 1000) {
+                            points.push({x: x, y: y});
+                        }
+                    } catch(e) {}
+                }
+                
+                charts['ai'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'f(x)',
+                            data: points,
+                            borderColor: 'rgb(140, 199, 62)',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        }, {
+                            label: 'Raíz',
+                            data: [{x: root, y: 0}],
+                            backgroundColor: 'red',
+                            pointRadius: 10,
+                            showLine: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { type: 'linear', title: { display: true, text: 'x' } },
+                            y: { type: 'linear', title: { display: true, text: 'f(x)' } }
+                        }
+                    }
+                });
+                
+            } else if (method === 'euler') {
+                const points = data.map(r => ({x: r.x, y: r.y}));
+                
+                charts['ai'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Solución por Euler',
+                            data: points,
+                            borderColor: 'rgb(140, 199, 62)',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { type: 'linear', title: { display: true, text: 'x' } },
+                            y: { type: 'linear', title: { display: true, text: 'y' } }
+                        }
+                    }
+                });
+                
+            } else if (method === 'lagrange') {
+                const xMin = Math.min(...data.map(p => p.x)) - 1;
+                const xMax = Math.max(...data.map(p => p.x)) + 1;
+                const step = (xMax - xMin) / 200;
+                let polyPoints = [];
+                
+                for (let x = xMin; x <= xMax; x += step) {
+                    let y = 0;
+                    for (let i = 0; i < data.length; i++) {
+                        let Li = 1;
+                        for (let j = 0; j < data.length; j++) {
+                            if (i !== j) {
+                                Li *= (x - data[j].x) / (data[i].x - data[j].x);
+                            }
+                        }
+                        y += data[i].y * Li;
+                    }
+                    polyPoints.push({x: x, y: y});
+                }
+                
+                charts['ai'] = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [{
+                            label: 'Polinomio',
+                            data: polyPoints,
+                            borderColor: 'rgb(140, 199, 62)',
+                            borderWidth: 2,
+                            fill: false,
+                            pointRadius: 0
+                        }, {
+                            label: 'Puntos',
+                            data: data,
+                            backgroundColor: 'red',
+                            pointRadius: 6,
+                            showLine: false
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            x: { type: 'linear', title: { display: true, text: 'x' } },
+                            y: { type: 'linear', title: { display: true, text: 'y' } }
+                        }
+                    }
+                });
+            }
+        }
+
+        // Limpiar asistente IA
+        function clearAIProblem() {
+            document.getElementById('ai-problem-text').value = '';
+            document.getElementById('ai-analysis').classList.remove('show');
+            document.getElementById('ai-solution').classList.remove('show');
+            document.getElementById('ai-graph').classList.remove('show');
+            document.getElementById('ai-solve-btn').style.display = 'none';
+            aiAnalysisData = null;
         }
     </script>
 </body>
